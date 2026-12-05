@@ -29,10 +29,9 @@ export default function OwnerToolbar({ name, avatarId, onLogout }: { name: strin
   }, [query]);
   return <div className={styles.tools}>
     <form className={styles.search} role="search" onSubmit={event => { event.preventDefault(); if (!loading && results[0]) { setOpen(false); router.push(results[0].href); } }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
-      <OwnerIcon name="search" /><input value={query} onChange={event => { setQuery(event.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={event => { if (event.key === "Escape") setOpen(false); }} aria-label="Buscar en el panel" placeholder="Buscar productos, pedidos, clientes…" maxLength={100} autoComplete="off" />
+      <OwnerIcon name="search" /><input value={query} onChange={event => { setQuery(event.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={event => { if (event.key === "Escape") setOpen(false); }} aria-label="Buscar productos" placeholder="Buscar productos…" maxLength={100} autoComplete="off" />
       {open && query.trim().length >= 2 && <div className={styles.searchResults} aria-label="Resultados de búsqueda">{loading ? <p role="status">Buscando…</p> : error ? <p role="alert">No se pudo completar la búsqueda.</p> : !results.length ? <p role="status">No se encontraron resultados.</p> : results.map(result => <Link key={`${result.type}-${result.id}`} href={result.href} onClick={() => setOpen(false)}><small>{result.type}</small><strong>{result.label}</strong><span>{result.detail}</span></Link>)}</div>}
     </form>
-    <Link className={styles.notifications} href="/admin/pedidos" aria-label="Consultar pedidos"><OwnerIcon name="bell" /></Link>
     <details className={styles.profile}><summary>{avatarId ? <ProfileAvatar id={avatarId} size={60} /> :
       <span className={styles.avatar} aria-hidden="true">{name[0]?.toUpperCase() ?? "D"}</span>}<span><strong>{name}</strong><small>Administrador</small></span><OwnerIcon name="chevron" /></summary><div><Link href="/admin/perfil">Mi perfil y permisos</Link><Link href="/">Ver la tienda</Link><button disabled={leaving} onClick={async () => { setLeaving(true); try { await onLogout(); } finally { setLeaving(false); } }}>{leaving ? "Cerrando sesión…" : "Cerrar sesión"}</button></div></details>
   </div>;

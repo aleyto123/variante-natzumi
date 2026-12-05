@@ -9,7 +9,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-natzumi}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecuta iniciar.ps1 para configurar Docker}
     ports:
-      - "127.0.0.1:5433:5432"
+      - "127.0.0.1:5434:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -20,26 +20,24 @@ services:
       start_period: 10s
 
   api:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend-express/Dockerfile
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     environment:
-      LKM_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-natzumi}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-mi_proyecto_db}
-      LKM_JWT_SECRET: ${LKM_JWT_SECRET:?Ejecuta iniciar.ps1 para configurar Docker}
-      LKM_SEED_OWNER_PASSWORD: ${LKM_SEED_OWNER_PASSWORD:-}
-      LKM_DEEPSEEK_API_KEY: ${LKM_DEEPSEEK_API_KEY:-}
-      LKM_ENVIRONMENT: development
-      LKM_DEBUG: "false"
-      LKM_MEDIA_ROOT: /app/almacenamiento
-      LKM_CORS_ORIGINS: http://localhost:3001,http://127.0.0.1:3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-natzumi}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-mi_proyecto_db}
+      JWT_SECRET: ${LKM_JWT_SECRET:?Ejecuta iniciar.ps1 para configurar Docker}
+      OWNER_PASSWORD: ${LKM_SEED_OWNER_PASSWORD:-}
+      SELLER_PASSWORD: ${EXPO_SELLER_PASSWORD:-}
+      OPERATOR_PASSWORD: ${EXPO_OPERATOR_PASSWORD:-}
+      DEEPSEEK_API_KEY: ${LKM_DEEPSEEK_API_KEY:-}
     ports:
-      - "127.0.0.1:8001:8000"
-    volumes:
-      - ./backend/almacenamiento:/app/almacenamiento
+      - "127.0.0.1:8002:8000"
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
       timeout: 5s
       retries: 12
@@ -57,7 +55,7 @@ services:
       NEXT_PUBLIC_API_BASE_URL: /api/v1
       NEXT_TELEMETRY_DISABLED: "1"
     ports:
-      - "127.0.0.1:3001:3000"
+      - "127.0.0.1:3002:3000"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v1/products?page_size=1').then(async r=>{const j=await r.json();process.exit(r.ok&&Array.isArray(j.data)?0:1)}).catch(()=>process.exit(1))"]
       interval: 10s

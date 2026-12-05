@@ -36,25 +36,13 @@ export default function ProductForm({ productId, initial }: ProductFormProps) {
   const [isActive, setIsActive] = useState(initial?.is_active ?? true);
   const [size, setSize] = useState("");
   const [color, setColor] = useState("");
+  const [price, setPrice] = useState("");
+  const [stock, setStock] = useState("0");
 
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [createdProductId, setCreatedProductId] = useState<number | null>(null);
-  const [photo, setPhoto] = useState<File | null>(null);
-  const [preview, setPreview] = useState("");
-  const [photoError, setPhotoError] = useState("");
   const [categoryError, setCategoryError] = useState("");
-
-  useEffect(() => {
-    if (!photo) {
-      setPreview("");
-      return;
-    }
-    const url = URL.createObjectURL(photo);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
-  }, [photo]);
 
   useEffect(() => {
     catalogApi
@@ -65,7 +53,7 @@ export default function ProductForm({ productId, initial }: ProductFormProps) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (saving || photoError) return;
+    if (saving) return;
     setError(null);
     if (!sku.trim() || !name.trim() || (!isEdit && (!categoryId || !size.trim() || !color.trim()))) {
       setError("Completa los campos obligatorios.");
@@ -81,23 +69,14 @@ export default function ProductForm({ productId, initial }: ProductFormProps) {
         category_id: categoryId ? Number(categoryId) : null,
         is_active: isActive,
       };
-      let savedId = productId ?? createdProductId;
-      if (savedId) {
-        await catalogApi.updateProduct(savedId, payload as ProductUpdate);
+      if (productId) {
+        await catalogApi.updateProduct(productId, payload as ProductUpdate);
       } else {
-        const { data } = await catalogApi.createProduct({
+        await catalogApi.createProduct({
           ...payload,
-          initial_variant: { size: size.trim(), color: color.trim() },
+          initial_variant: { size: size.trim(), color: color.trim(), price: Number(price), stock: Number(stock) },
         } satisfies ProductCreate);
-        savedId = data.id;
-        setCreatedProductId(data.id);
-      }
-      if (photo) {
-        await catalogApi.uploadImage(savedId, photo);
-        setPhoto(null);
-      }
-      if (!isEdit) {
-        router.push(`/admin/etiquetas?producto=${savedId}`);
+        router.push("/admin/productos");
         return;
       }
       setSaved(true);
@@ -142,17 +121,7 @@ export default function ProductForm({ productId, initial }: ProductFormProps) {
             </label>
           </div>
           {categoryError && <p className={create.error} role="alert">{categoryError}</p>}
-          <label>Foto del producto
-            <input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} aria-invalid={!!photoError} aria-describedby="product-photo-help" onChange={event => {
-              const file = event.target.files?.[0] ?? null;
-              setPhoto(file);
-              const invalid = file && (file.size === 0 || file.size > 10 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(file.type));
-              setPhotoError(invalid ? "Selecciona una imagen JPG, PNG o WebP de hasta 10 MB." : "");
-            }} />
-            <small id="product-photo-help">JPG, PNG o WebP, hasta 10 MB.</small>
-          </label>
-          {photoError && <p className={create.error} role="alert">{photoError}</p>}
-          <fieldset className={create.variant} disabled={saving || createdProductId !== null}>
+          <fieldset className={create.variant} disabled={saving}>
             <legend>Primera talla y color</legend>
             <p>Al guardar se genera su etiqueta de código de barras.</p>
             <div className={create.row}>
@@ -161,28 +130,22 @@ export default function ProductForm({ productId, initial }: ProductFormProps) {
               <label>Color <input required maxLength={40} value={color} onChange={event => setColor(event.target.value)} list="new-product-colors" placeholder="Selecciona o escribe un color" /></label>
               <datalist id="new-product-colors">{["Rosa", "Lila", "Azul", "Azul marino", "Blanco", "Negro", "Amarillo", "Verde", "Beige"].map(value => <option key={value} value={value} />)}</datalist>
             </div>
+            <div className={create.row}>
+              <label>Precio (S/)<input type="number" min="0" max="99999999.99" step="0.01" required value={price} onChange={event => setPrice(event.target.value)} /></label>
+              <label>Existencias<input type="number" min="0" max="1000000" step="1" required value={stock} onChange={event => setStock(event.target.value)} /></label>
+            </div>
           </fieldset>
-          {error && <p className={create.error} role="alert">{createdProductId ? "El producto ya está registrado. Puedes reintentar guardar la foto. " : ""}{error}</p>}
+          {error && <p className={create.error} role="alert">{error}</p>}
           <div className={create.actions}>
-            <button type="submit" className={create.primary} disabled={saving || !!photoError || !!categoryError}>{saving ? "Guardando…" : createdProductId ? "Continuar a etiquetas" : "＋ Crear producto"}</button>
+            <button type="submit" className={create.primary} disabled={saving || !!categoryError}>{saving ? "Guardando…" : "＋ Crear producto"}</button>
             <Link href="/admin/productos">Volver</Link>
           </div>
         </form>
 
-        <aside className={create.side} aria-label="Vista previa de la foto">
+        <aside className={create.side} aria-hidden="true">
           <div className={create.art} aria-hidden="true">
             <Image src="/products/floating/polera-osito.webp" width={240} height={240} alt="" unoptimized />
             <div className={create.folded}><i /><i /><i /></div>
-          </div>
-          <div className={create.preview}>
-            {preview && !photoError ? <Image src={preview} alt="Vista previa del producto" fill unoptimized sizes="(max-width: 900px) 90vw, 400px" /> : <>
-              <span className={create.pictureIcon} aria-hidden="true"><i /></span>
-              <h2>Vista previa</h2><p>La imagen del producto se mostrará aquí.</p>
-            </>}
-          </div>
-          <div className={create.tips}>
-            <h2><span aria-hidden="true">ⓘ</span> Consejos para una buena imagen</h2>
-            <ul><li>Usa una foto clara y bien iluminada.</li><li>Muestra el producto completo.</li><li>Elige un fondo limpio y neutro.</li><li>Formato JPG, PNG o WebP, hasta 10 MB.</li></ul>
           </div>
         </aside>
       </div>

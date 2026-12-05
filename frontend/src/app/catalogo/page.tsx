@@ -6,8 +6,9 @@ export const metadata: Metadata = {
   description: "Explora ropa infantil para niñas y niños. Filtra por género, categoría, talla y precio, y prepara tu selección para consultar por WhatsApp.",
 };
 
-export default function CatalogPage({ searchParams }: { searchParams: { genero?: string | string[]; buscar?: string | string[] } }) {
-  const gender = searchParams.genero === "girls" || searchParams.genero === "boys" ? searchParams.genero : "all";
-  const query = typeof searchParams.buscar === "string" ? searchParams.buscar : searchParams.buscar?.[0] ?? "";
+export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ genero?: string | string[]; buscar?: string | string[] }> }) {
+  const { genero, buscar } = await searchParams;
+  const gender = genero === "girls" || genero === "boys" ? genero : "all";
+  const query = typeof buscar === "string" ? buscar : buscar?.[0] ?? "";
   return <Storefront view="catalog" initialGender={gender} initialQuery={query} />;
 }

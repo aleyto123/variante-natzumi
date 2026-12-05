@@ -13,9 +13,10 @@ const nextConfig = {
     return config;
   },
   images: { remotePatterns: [] },
+  async redirects() {
+    return [{ source: "/admin", destination: "/admin/existencias", permanent: false }];
+  },
   async rewrites() {
-    // En Vercel el vercel.json raiz enruta /api al servicio backend.
-    if (process.env.VERCEL) return [];
     const backend = (process.env.BACKEND_DEV_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "");
     return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }];
   },

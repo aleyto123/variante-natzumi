@@ -67,6 +67,8 @@ export interface Variant {
   size: string;
   color: string;
   is_active: boolean;
+  price?: number | string | null;
+  stock?: number;
 }
 
 export interface ProductImage {
@@ -116,6 +118,8 @@ export interface VariantCreate {
   size: string;
   color: string;
   is_active?: boolean;
+  price?: number;
+  stock?: number;
 }
 
 export interface VariantUpdate {
@@ -123,6 +127,8 @@ export interface VariantUpdate {
   size?: string;
   color?: string;
   is_active?: boolean;
+  price?: number;
+  stock?: number;
 }
 
 export interface CategoryCreate {

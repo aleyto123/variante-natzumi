@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import ProductForm from "@/components/admin/ProductForm";
 import VariantsEditor from "@/components/admin/VariantsEditor";
-import ProductImages from "@/components/admin/ProductImages";
 import { catalogApi } from "@/lib/api";
 import type { ProductDetail } from "@/types";
 
@@ -71,7 +70,6 @@ export default function EditarProductoPage() {
         />
       </div>
 
-      <ProductImages productId={product.id} initial={product.images} variants={product.variants} />
       <VariantsEditor
         productId={product.id}
         initialVariants={product.variants}

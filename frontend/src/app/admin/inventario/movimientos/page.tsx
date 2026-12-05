@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { api, ApiClientError } from "@/lib/api";
@@ -27,8 +27,8 @@ const metrics: [keyof Summary, string, string][] = [
   ["stock", "Stock total", "layers"],
 ];
 
-export default function AdminMovimientosPage({ searchParams }: { searchParams: { variante?: string } }) {
-  const selectedVariant = Number(searchParams.variante);
+export default function AdminMovimientosPage({ searchParams }: { searchParams: Promise<{ variante?: string }> }) {
+  const selectedVariant = Number(use(searchParams).variante);
   const variantId = Number.isSafeInteger(selectedVariant) && selectedVariant > 0 ? selectedVariant : undefined;
   const [items, setItems] = useState<MovementRead[]>([]);
   const [filter, setFilter] = useState("");

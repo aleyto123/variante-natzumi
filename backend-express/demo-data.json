@@ -1,0 +1,414 @@
+{
+  "stock": [
+    {
+      "product_code": "casaca-sweet-girl",
+      "size": "10",
+      "color": "Rosa",
+      "quantity": 10
+    },
+    {
+      "product_code": "casaca-sweet-girl",
+      "size": "4",
+      "color": "Rosa",
+      "quantity": 9
+    },
+    {
+      "product_code": "casaca-sweet-girl",
+      "size": "6",
+      "color": "Rosa",
+      "quantity": 9
+    },
+    {
+      "product_code": "casaca-sweet-girl",
+      "size": "8",
+      "color": "Rosa",
+      "quantity": 9
+    },
+    {
+      "product_code": "conjunto-tiburon",
+      "size": "10",
+      "color": "Azul",
+      "quantity": 10
+    },
+    {
+      "product_code": "conjunto-tiburon",
+      "size": "4",
+      "color": "Azul",
+      "quantity": 9
+    },
+    {
+      "product_code": "conjunto-tiburon",
+      "size": "6",
+      "color": "Azul",
+      "quantity": 9
+    },
+    {
+      "product_code": "conjunto-tiburon",
+      "size": "8",
+      "color": "Azul",
+      "quantity": 10
+    },
+    {
+      "product_code": "pantalon-cargo",
+      "size": "10",
+      "color": "Azul marino",
+      "quantity": 10
+    },
+    {
+      "product_code": "pantalon-cargo",
+      "size": "4",
+      "color": "Azul marino",
+      "quantity": 9
+    },
+    {
+      "product_code": "pantalon-cargo",
+      "size": "6",
+      "color": "Azul marino",
+      "quantity": 9
+    },
+    {
+      "product_code": "pantalon-cargo",
+      "size": "8",
+      "color": "Azul marino",
+      "quantity": 10
+    },
+    {
+      "product_code": "polera-dinosaurio",
+      "size": "10",
+      "color": "Azul marino",
+      "quantity": 10
+    },
+    {
+      "product_code": "polera-dinosaurio",
+      "size": "4",
+      "color": "Azul marino",
+      "quantity": 9
+    },
+    {
+      "product_code": "polera-dinosaurio",
+      "size": "6",
+      "color": "Azul marino",
+      "quantity": 9
+    },
+    {
+      "product_code": "polera-dinosaurio",
+      "size": "8",
+      "color": "Azul marino",
+      "quantity": 10
+    },
+    {
+      "product_code": "polera-osito",
+      "size": "10",
+      "color": "Lila",
+      "quantity": 10
+    },
+    {
+      "product_code": "polera-osito",
+      "size": "4",
+      "color": "Lila",
+      "quantity": 9
+    },
+    {
+      "product_code": "polera-osito",
+      "size": "6",
+      "color": "Lila",
+      "quantity": 9
+    },
+    {
+      "product_code": "polera-osito",
+      "size": "8",
+      "color": "Lila",
+      "quantity": 10
+    },
+    {
+      "product_code": "polo-dinosaurio",
+      "size": "10",
+      "color": "Verde",
+      "quantity": 10
+    },
+    {
+      "product_code": "polo-dinosaurio",
+      "size": "4",
+      "color": "Verde",
+      "quantity": 10
+    },
+    {
+      "product_code": "polo-dinosaurio",
+      "size": "6",
+      "color": "Verde",
+      "quantity": 9
+    },
+    {
+      "product_code": "polo-dinosaurio",
+      "size": "8",
+      "color": "Verde",
+      "quantity": 10
+    },
+    {
+      "product_code": "polo-gamer",
+      "size": "10",
+      "color": "Negro",
+      "quantity": 9
+    },
+    {
+      "product_code": "polo-gamer",
+      "size": "4",
+      "color": "Negro",
+      "quantity": 9
+    },
+    {
+      "product_code": "polo-gamer",
+      "size": "6",
+      "color": "Negro",
+      "quantity": 9
+    },
+    {
+      "product_code": "polo-gamer",
+      "size": "8",
+      "color": "Negro",
+      "quantity": 10
+    },
+    {
+      "product_code": "polo-good-vibes",
+      "size": "10",
+      "color": "Lila",
+      "quantity": 9
+    },
+    {
+      "product_code": "polo-good-vibes",
+      "size": "4",
+      "color": "Lila",
+      "quantity": 9
+    },
+    {
+      "product_code": "polo-good-vibes",
+      "size": "6",
+      "color": "Lila",
+      "quantity": 9
+    },
+    {
+      "product_code": "polo-good-vibes",
+      "size": "8",
+      "color": "Lila",
+      "quantity": 10
+    },
+    {
+      "product_code": "vestido-flores",
+      "size": "10",
+      "color": "Rosa",
+      "quantity": 10
+    },
+    {
+      "product_code": "vestido-flores",
+      "size": "4",
+      "color": "Rosa",
+      "quantity": 9
+    },
+    {
+      "product_code": "vestido-flores",
+      "size": "6",
+      "color": "Rosa",
+      "quantity": 9
+    },
+    {
+      "product_code": "vestido-flores",
+      "size": "8",
+      "color": "Rosa",
+      "quantity": 10
+    },
+    {
+      "product_code": "vestido-mariposa",
+      "size": "10",
+      "color": "Rosa",
+      "quantity": 10
+    },
+    {
+      "product_code": "vestido-mariposa",
+      "size": "4",
+      "color": "Rosa",
+      "quantity": 9
+    },
+    {
+      "product_code": "vestido-mariposa",
+      "size": "6",
+      "color": "Rosa",
+      "quantity": 9
+    },
+    {
+      "product_code": "vestido-mariposa",
+      "size": "8",
+      "color": "Rosa",
+      "quantity": 10
+    }
+  ],
+  "ventas": [
+    {
+      "codigo": "DEMO-D-2606-01",
+      "fecha": "2026-06-06",
+      "total": "55.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2607-01",
+      "fecha": "2026-07-06",
+      "total": "42.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2607-02",
+      "fecha": "2026-07-09",
+      "total": "49.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2608-01",
+      "fecha": "2026-08-06",
+      "total": "34.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2608-02",
+      "fecha": "2026-08-09",
+      "total": "34.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2608-03",
+      "fecha": "2026-08-12",
+      "total": "29.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2609-01",
+      "fecha": "2026-09-06",
+      "total": "27.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2609-02",
+      "fecha": "2026-09-09",
+      "total": "29.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2609-03",
+      "fecha": "2026-09-12",
+      "total": "42.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2609-04",
+      "fecha": "2026-09-15",
+      "total": "39.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2610-01",
+      "fecha": "2026-10-06",
+      "total": "55.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2610-02",
+      "fecha": "2026-10-09",
+      "total": "42.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2610-03",
+      "fecha": "2026-10-12",
+      "total": "49.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2610-04",
+      "fecha": "2026-10-15",
+      "total": "34.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2610-05",
+      "fecha": "2026-10-18",
+      "total": "34.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2611-01",
+      "fecha": "2026-11-06",
+      "total": "29.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2611-02",
+      "fecha": "2026-11-09",
+      "total": "27.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2611-03",
+      "fecha": "2026-11-12",
+      "total": "29.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2611-04",
+      "fecha": "2026-11-15",
+      "total": "42.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2611-05",
+      "fecha": "2026-11-18",
+      "total": "39.90",
+      "unidades": 1
+    },
+    {
+      "codigo": "DEMO-D-2611-06",
+      "fecha": "2026-11-21",
+      "total": "55.90",
+      "unidades": 1
+    }
+  ],
+  "images": [
+    {
+      "product_code": "casaca-sweet-girl",
+      "path": "products/7afae16320b04aba91d377fa9c7804c2.webp"
+    },
+    {
+      "product_code": "conjunto-tiburon",
+      "path": "products/6ac28498af214485a9825de790649e29.webp"
+    },
+    {
+      "product_code": "pantalon-cargo",
+      "path": "products/f85ebd403c9849c1a0d5e757c1de19e8.webp"
+    },
+    {
+      "product_code": "polera-dinosaurio",
+      "path": "products/3fed601a90d24b74922f1df902d7573f.webp"
+    },
+    {
+      "product_code": "polera-osito",
+      "path": "products/2044008cc1ef493a9461194c422108c0.webp"
+    },
+    {
+      "product_code": "polo-dinosaurio",
+      "path": "products/edbd4dc061664afa9da889e3708cadfd.webp"
+    },
+    {
+      "product_code": "polo-gamer",
+      "path": "products/58ecd11b94b2422fb2c536d5892b7e7f.webp"
+    },
+    {
+      "product_code": "polo-good-vibes",
+      "path": "products/884b4655096544258043aea2b62b1687.webp"
+    },
+    {
+      "product_code": "vestido-flores",
+      "path": "products/91511bdb4e8d49e0a66106f5fe2751de.webp"
+    },
+    {
+      "product_code": "vestido-mariposa",
+      "path": "products/1879fbb4a4274f3eac999bbfc9c6f38a.webp"
+    }
+  ]
+}

@@ -12,8 +12,7 @@ import styles from "./Profile.module.css";
 
 const responsibilities = [
   { href: "/admin/usuarios", permission: "users:read", icon: "users", title: "Usuarios y auditoría", description: "Revisa quién tiene acceso y consulta el registro de operaciones según tus permisos." },
-  { href: "/admin/inventario/movimientos", permission: "inventory:read", icon: "layers", title: "Movimientos de inventario", description: "Consulta entradas, salidas y ajustes de stock de las prendas." },
-  { href: "/admin/produccion", permission: "production:read", icon: "shirt", title: "Seguimiento de producción", description: "Revisa el avance de las confecciones y sus lotes." },
+  { href: "/admin/existencias", permission: "inventory:read", icon: "layers", title: "Existencias", description: "Consulta el stock por prenda, talla y color." },
   { href: "/admin/pedidos", permission: "orders:read", icon: "orders", title: "Pedidos y ventas", description: "Consulta pedidos, cobros e historial de ventas." },
 ];
 

@@ -1,0 +1,29 @@
+FROM node:22-alpine AS api
+WORKDIR /app
+COPY backend-express/package*.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+COPY backend-express/*.js backend-express/schema.sql backend-express/demo-data.json ./
+COPY backend/app/modules/catalog/reference_products.json ./reference-products.json
+COPY backend-express/public-media ./public-media
+
+FROM node:22-alpine AS web
+WORKDIR /app
+COPY frontend/package*.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+ENV NEXT_TELEMETRY_DISABLED=1 DOCKER_BUILD=1 NODE_OPTIONS=--max-old-space-size=1536
+ENV BACKEND_DEV_URL=http://127.0.0.1:8000 BACKEND_URL=http://127.0.0.1:8000 NEXT_PUBLIC_API_BASE_URL=/api/v1
+RUN npm run build
+
+FROM node:22-alpine
+WORKDIR /srv
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=10000
+ENV BACKEND_URL=http://127.0.0.1:8000
+COPY --from=api --chown=node:node /app /srv/api
+COPY --from=web --chown=node:node /app/.next/standalone /srv/web
+COPY --from=web --chown=node:node /app/.next/static /srv/web/.next/static
+COPY --from=web --chown=node:node /app/public /srv/web/public
+COPY --chown=node:node backend-express/cloud.cjs /srv/cloud.cjs
+USER node
+EXPOSE 10000
+CMD ["node", "/srv/cloud.cjs"]

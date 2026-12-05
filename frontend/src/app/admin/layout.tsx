@@ -23,6 +23,7 @@ const NAV = [
   ["/admin/productos", "▦", "Productos", "catalog:write"], ["/admin/categorias", "▥", "Categorías", "catalog:write"],
   ["/admin/etiquetas", "▥", "Impresión de etiquetas", "catalog:write"],
   ["/admin/usuarios", "♧", "Usuarios y auditoría", "users:read"], ["/admin/perfil", "○", "Mi perfil", ""],
+  ["/admin/existencias", "◇", "Existencias", "inventory:read"],
 ];
 const OWNER_NAV: Record<string, [string, string]> = {
   "/admin": ["Resumen", "home"], "/admin/caja": ["Ventas", "cart"],
@@ -32,7 +33,11 @@ const OWNER_NAV: Record<string, [string, string]> = {
   "/admin/compras": ["Proveedores", "bag"],
   "/admin/telas": ["Telas y rollos", "fabric"], "/admin/corte": ["Corte y mermas", "scissors"],
   "/admin/escaner": ["Escáner", "scan"], "/admin/usuarios": ["Usuarios y auditoría", "users"],
+  "/admin/existencias": ["Existencias", "layers"],
 };
+const EXPO_NAV = NAV.filter(([href]) => [
+  "/admin/productos", "/admin/categorias", "/admin/usuarios", "/admin/existencias", "/admin/pedidos", "/admin/perfil",
+].includes(href));
 export default function AdminLayout({children}:{children:React.ReactNode}) {
   const {user,loading}=useSession(); const router=useRouter();const pathname=usePathname();
   useEffect(()=>{if(!loading && !user) router.replace("/login?next=/admin");else if(!loading && user && !isStaff(user)) router.replace("/mi-cuenta");},[loading,user,router]);
@@ -41,16 +46,15 @@ export default function AdminLayout({children}:{children:React.ReactNode}) {
   if(!user || !isStaff(user)) return null;
   const current=NAV.find(([href])=>href!=="/admin" && pathname.startsWith(href));
   const canOpen = (href: string, permission: string) =>
-    (!permission || user.permissions.includes(permission)) &&
-    (href !== "/admin/inventario" || user.can_access_warehouse);
+    EXPO_NAV.some(([path]) => path === href) && (!permission || user.permissions.includes(permission));
   const forbidden = current && !canOpen(current[0], current[3]);
   const level=user.roles.some(r=>["DUENO","ADMIN"].includes(r))?3:user.roles.includes("VENDEDOR")?1:2;
   const ownerTheme = user.roles.includes("DUENO");
   const ownerOrder = Object.keys(OWNER_NAV);
   const navigation = ownerTheme
-    ? NAV.filter(([href]) => href !== "/admin/usuarios" && href !== "/admin/categorias")
+    ? EXPO_NAV
       .sort((a, b) => (ownerOrder.indexOf(a[0]) < 0 ? 100 : ownerOrder.indexOf(a[0])) - (ownerOrder.indexOf(b[0]) < 0 ? 100 : ownerOrder.indexOf(b[0])))
-    : NAV;
+    : EXPO_NAV;
   return <AdminContext.Provider value={user}><ScannerProvider><div className={`${styles.shell} ${ownerTheme ? ownerStyles.shell : ""}`}>
     <aside className={`${styles.sidebar} ${ownerTheme ? ownerStyles.sidebar : ""}`}><Link className={`${styles.brand} ${ownerTheme ? ownerStyles.brand : ""}`} href="/admin"><span aria-hidden="true"><Image src="/icon.png" alt="" width={40} height={40} className="rounded-full" unoptimized /></span><div><strong>{ownerTheme ? <>Natzumi <em>&amp; Mathias</em></> : "Natzumi & Mathias"}</strong><small>{ownerTheme ? "ROPA INFANTIL" : "Panel de gestión"}</small></div></Link>
     <nav aria-label="Módulos del panel">{navigation.filter(([href, , , permission]) => canOpen(href, permission)).map(([href,icon,label])=><Link href={href} key={href} aria-current={(href==="/admin"?pathname===href:pathname.startsWith(href))?"page":undefined}><span aria-hidden="true">{ownerTheme ? <OwnerIcon name={OWNER_NAV[href]?.[1] ?? "box"} /> : icon}</span>{ownerTheme ? OWNER_NAV[href]?.[0] ?? label : label}</Link>)}</nav>

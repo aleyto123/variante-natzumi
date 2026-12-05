@@ -12,11 +12,11 @@ try {
     if (Test-Path -LiteralPath '.env') {
         $settings = [string](Get-Content -LiteralPath '.env' -Raw)
     }
-    foreach ($name in @('POSTGRES_PASSWORD', 'LKM_JWT_SECRET', 'LKM_SEED_OWNER_PASSWORD')) {
+    foreach ($name in @('POSTGRES_PASSWORD', 'LKM_JWT_SECRET', 'LKM_SEED_OWNER_PASSWORD', 'EXPO_SELLER_PASSWORD', 'EXPO_OPERATOR_PASSWORD')) {
         $pattern = '(?m)^' + $name + '=(.*)$'
         $match = [regex]::Match($settings, $pattern)
         $value = $match.Groups[1].Value.Trim().Trim("'", '"')
-        if (-not $value -or ($name -eq 'LKM_SEED_OWNER_PASSWORD' -and $value.Length -lt 12)) {
+        if (-not $value) {
             $bytes = New-Object byte[] 32
             $random = [System.Security.Cryptography.RandomNumberGenerator]::Create()
             try { $random.GetBytes($bytes) } finally { $random.Dispose() }
@@ -36,7 +36,7 @@ try {
 
     docker compose up -d --build --wait --wait-timeout 240
     if ($LASTEXITCODE -ne 0) { throw 'No terminaron de arrancar los servicios. Revisa docker compose logs.' }
-    $catalog = Invoke-RestMethod -Uri 'http://localhost:3001/api/v1/products?page_size=1' -TimeoutSec 20
+    $catalog = Invoke-RestMethod -Uri 'http://localhost:3002/api/v1/products?page_size=1' -TimeoutSec 20
     if ($null -eq $catalog.meta.total_items) { throw 'La web no pudo consultar el catálogo de la API.' }
 
     $node = Get-Command node -ErrorAction SilentlyContinue
@@ -55,9 +55,9 @@ try {
             $process.Id | Set-Content -LiteralPath (Join-Path $stateDirectory 'usb-api.pid')
         }
     }
-    Write-Host 'Web lista: http://localhost:3001'
-    Write-Host 'API compartida: http://localhost:8001'
-    Write-Host 'PostgreSQL para pgAdmin: localhost:5433'
+    Write-Host 'Web lista: http://localhost:3002'
+    Write-Host 'API compartida: http://localhost:8002'
+    Write-Host 'PostgreSQL para pgAdmin: localhost:5434'
 } finally {
     Pop-Location
 }

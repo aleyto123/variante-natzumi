@@ -232,7 +232,13 @@ function Authentication({ mode }: { mode: "login" | "register" }) {
       const { data } = await authApi.login(email, password);
       setTokens(data.access_token, data.refresh_token);
       const { data: current } = await authApi.me();
-      router.push(isStaff(current) ? "/admin" : returnPath() ?? "/mi-cuenta");
+      if (isStaff(current)) {
+        const destination = current.permissions.includes("catalog:write") ? "/admin/productos"
+          : current.permissions.includes("orders:read") ? "/admin/pedidos" : "/admin/existencias";
+        router.push(destination);
+      } else {
+        router.push(returnPath() ?? "/mi-cuenta");
+      }
     } catch (cause) {
       setError(errorMessage(cause));
     } finally {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { catalogApi, ApiClientError } from "@/lib/api";
 import type { Variant, VariantCreate } from "@/types";
 
@@ -21,6 +20,8 @@ export default function VariantsEditor({
   const [sku, setSku] = useState("");
   const [size, setSize] = useState("");
   const [color, setColor] = useState("");
+  const [price, setPrice] = useState("");
+  const [stock, setStock] = useState("0");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -33,6 +34,8 @@ export default function VariantsEditor({
         sku: sku.trim() || undefined,
         size: size.trim(),
         color: color.trim(),
+        price: Number(price),
+        stock: Number(stock),
         is_active: true,
       };
       const { data } = await catalogApi.createVariant(productId, body);
@@ -40,10 +43,30 @@ export default function VariantsEditor({
       setSku("");
       setSize("");
       setColor("");
+      setPrice("");
+      setStock("0");
     } catch (err) {
       setError(
         err instanceof ApiClientError ? err.message : "No se pudo agregar."
       );
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function saveOffer(event: React.FormEvent<HTMLFormElement>, variantId: number) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    setError("");
+    setSaving(true);
+    try {
+      const { data } = await catalogApi.updateVariant(variantId, {
+        price: Number(fields.get("price")),
+        stock: Number(fields.get("stock")),
+      });
+      setVariants((current) => current.map((item) => item.id === data.id ? data : item));
+    } catch (cause) {
+      setError(cause instanceof ApiClientError ? cause.message : "No se pudo guardar.");
     } finally {
       setSaving(false);
     }
@@ -68,9 +91,6 @@ export default function VariantsEditor({
       <h2 className="text-lg font-semibold text-ink-900">
         Variantes (talla y color)
       </h2>
-      <Link href={`/admin/etiquetas?producto=${productId}`} className="mt-2 inline-block text-sm text-brand-600 hover:underline">
-        Imprimir etiquetas de este producto →
-      </Link>
 
       <div className="mt-4 overflow-hidden rounded-xl border border-ink-100 bg-white">
         <table className="w-full text-left text-sm">
@@ -80,13 +100,14 @@ export default function VariantsEditor({
               <th className="px-4 py-3 font-medium">Talla</th>
               <th className="px-4 py-3 font-medium">Color</th>
               <th className="px-4 py-3 font-medium">Estado</th>
+              <th className="px-4 py-3 font-medium">Precio y existencias</th>
               <th className="px-4 py-3 font-medium text-right">Acción</th>
             </tr>
           </thead>
           <tbody>
             {variants.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-6 text-center text-ink-400">
+                <td colSpan={6} className="px-4 py-6 text-center text-ink-400">
                   0 variantes registradas.
                 </td>
               </tr>
@@ -112,6 +133,17 @@ export default function VariantsEditor({
                     >
                       {v.is_active ? "Activo" : "Inactivo"}
                     </span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <form className="flex flex-wrap items-end gap-2" onSubmit={(event) => saveOffer(event, v.id)}>
+                      <label className="grid gap-1 text-xs">Precio (S/)
+                        <input className="w-24 rounded border px-2 py-1" name="price" type="number" required min="0" max="99999999.99" step="0.01" defaultValue={v.price ?? ""} />
+                      </label>
+                      <label className="grid gap-1 text-xs">Existencias
+                        <input className="w-24 rounded border px-2 py-1" name="stock" type="number" required min="0" max="1000000" step="1" defaultValue={v.stock ?? 0} />
+                      </label>
+                      <button className="rounded border px-2 py-1 text-xs" disabled={saving}>Guardar</button>
+                    </form>
                   </td>
                   <td className="px-4 py-3 text-right">
                     <button
@@ -160,6 +192,12 @@ export default function VariantsEditor({
             className="mt-1 w-32 rounded-lg border border-ink-200 px-3 py-2 text-sm outline-none focus:border-brand-500"
           />
         </div>
+        <label className="grid gap-1 text-xs">Precio (S/)
+          <input className="w-24 rounded-lg border px-2 py-2" type="number" min="0" max="99999999.99" step="0.01" required value={price} onChange={(event) => setPrice(event.target.value)} />
+        </label>
+        <label className="grid gap-1 text-xs">Existencias
+          <input className="w-24 rounded-lg border px-2 py-2" type="number" min="0" max="1000000" step="1" required value={stock} onChange={(event) => setStock(event.target.value)} />
+        </label>
         <button
           type="submit"
           disabled={saving}
