@@ -9,33 +9,40 @@ La versión del laboratorio permite administrar productos, categorías, precios 
 | Operador logístico | Consulta y actualiza existencias por variante. |
 | Cliente | Consulta el catálogo y administra su perfil y sus pedidos. |
 
-## Arquitectura de despliegue en Render
+## Arquitectura de despliegue en Vercel, Render y Railway
 
 ```mermaid
 flowchart LR
     G["GitHub · variante-natzumi / main"]
     N["Navegador · clientes y trabajadores"]
     D["DeepSeek · consultas opcionales"]
-    subgraph R["Render · región Oregon"]
-        E["Entrada pública · HTTPS en onrender.com"]
-        subgraph S["Servicio web Docker · natzumi-expo16"]
-            W["Next.js · tienda y panel · puerto 10000"]
-            A["Express · JavaScript en Node.js · puerto 8000"]
-        end
-        P[("PostgreSQL 17 · natzumi-expo16-db")]
+    C["Cloudinary · imágenes · integración pendiente"]
+    subgraph V["Vercel"]
+        W["Frontend Next.js"]
+        RW["Rewrite /api/*"]
     end
-    G -. "Blueprint render.yaml · imagen Dockerfile.expo" .-> S
-    N -->|"HTTPS"| E
-    E -->|"Puerto del servicio"| W
-    W -->|"HTTP local · 127.0.0.1:8000 · /api/v1"| A
-    A -->|"Red privada · DATABASE_URL · SQL parametrizado"| P
+    subgraph R["Render · región Oregon"]
+        A["API Express · Node.js"]
+    end
+    subgraph T["Railway"]
+        P[("PostgreSQL")]
+    end
+    G -. "Deploy frontend" .-> W
+    G -. "Blueprint render.yaml" .-> A
+    N -->|"HTTPS"| W
+    W --> RW
+    RW -->|"/api/v1 · HTTPS"| A
+    A -->|"DATABASE_URL · TCP Proxy público"| P
+    A -. "Almacenamiento de imágenes previsto" .-> C
     A -. "HTTPS · DEEPSEEK_API_KEY" .-> D
 ```
 
-- Next.js y Express se ejecutan como dos procesos del mismo servicio Docker. El navegador usa la URL HTTPS de la tienda y Next.js reenvía `/api/v1` a Express dentro del contenedor.
-- Express verifica los JWT y los permisos, calcula los importes y actualiza PostgreSQL. La base tiene el acceso por Internet bloqueado en `render.yaml` y se conecta a Express por la red privada de Render.
-- `/api/v1/health` comprueba la ruta completa. Una solicitud entra por Next.js, llega a Express y ejecuta `SELECT 1` en PostgreSQL.
-- El Blueprint genera las contraseñas de demostración y el secreto JWT como variables del servicio. DeepSeek se activa al agregar su clave como variable de entorno.
+- Vercel sirve el frontend. Next.js reenvía `/api/v1` a la URL pública HTTPS de Express en Render.
+- Express verifica los JWT y los permisos, y se conecta a PostgreSQL en Railway mediante su `DATABASE_PUBLIC_URL`, guardada en Render como `DATABASE_URL`.
+- Railway publica la base mediante TCP Proxy para que Render pueda conectarse; la URL y credenciales no se exponen al frontend.
+- El usuario inicial `dueno` se configura con `OWNER_PASSWORD`; el dueño crea vendedores y operadores desde Usuarios.
+- Cloudinary es el destino previsto para imágenes subidas, pero la integración de carga aún no está implementada.
+- Las variables necesarias y el procedimiento completo están en [la guía de despliegue Vercel + Render + Railway](despliegue-vercel-render.md).
 
 ## Modelo entidad-relación
 
@@ -67,16 +74,9 @@ Elegimos PostgreSQL porque los pedidos relacionan clientes, variantes, precios y
 
 El reto de la migración fue conservar el contrato de la web al reemplazar la API. Se mantuvieron las rutas `/api/v1` y la estructura `data` y `meta`. Para los reintentos de compra, Express identifica cada solicitud por su UUID y reutiliza el comprobante si ya registró ese pedido. Los ajustes de catálogo y pedidos quedan en la auditoría de PostgreSQL.
 
-## Publicar en Render
+## Publicar
 
-1. Inicia sesión en Render y conecta GitHub con acceso a `aleyto123/variante-natzumi`. [Conectar GitHub](https://render.com/docs/git-provider)
-2. En el panel, elige **New → Blueprint** y pulsa **Connect** junto al repositorio. Selecciona la rama `main` y el archivo `render.yaml` de la raíz. [Crear un Blueprint](https://render.com/docs/infrastructure-as-code)
-3. Confirma que Render va a crear el servicio web `natzumi-expo16` y la base `natzumi-expo16-db` con plan **Free**. Pulsa **Deploy Blueprint**.
-4. Abre la URL `onrender.com` que aparece en el servicio cuando el despliegue termine. Añade `/api/v1/health` para comprobar que la web, la API y la base responden. [Abrir la aplicación publicada](https://render.com/docs/your-first-deploy#6-open-your-app)
-5. En **Environment** del servicio, consulta `OWNER_PASSWORD`, `SELLER_PASSWORD` u `OPERATOR_PASSWORD` para entrar como `dueno`, `vendedor` u `operador`. En el primer arranque se crean esas cuentas.
-6. Si vas a mostrar Nami con IA, agrega `DEEPSEEK_API_KEY` en **Environment** y selecciona **Save and deploy**. [Variables de entorno](https://render.com/docs/configure-environment-variables)
-
-El primer arranque en Render inicializa la base con 10 productos, sus fotos, 378 unidades y 21 ventas simuladas. La base del plan Free tiene una vigencia de 30 días. [Límites del plan gratuito](https://render.com/docs/free#free-postgres)
+Sigue los pasos de [la guía de despliegue Vercel + Render + Railway](despliegue-vercel-render.md). Antes de conectar la API, revisa la nota sobre la base original si necesitas conservar sus datos.
 
 ## Ejecutar localmente en equipo
 

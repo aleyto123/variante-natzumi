@@ -1,5 +1,5 @@
 /**
- * Capa de acceso a la API — punto ÚNICO de comunicación con FastAPI.
+ * Capa de acceso a la API — punto ÚNICO de comunicación con Express.
  * El frontend NUNCA se conecta a PostgreSQL; todo pasa por /api/v1.
  *
  * - Desenvuelve el envelope { data, meta } y devuelve `data`.

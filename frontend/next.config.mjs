@@ -1,7 +1,7 @@
 import {fileURLToPath} from "node:url";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "standalone",
+  ...(process.env.VERCEL === "1" ? {} : { output: "standalone" }),
   ...(process.env.DOCKER_BUILD === "1" ? { experimental: { cpus: 1 } } : {}),
   reactStrictMode: true,
   webpack(config) {
@@ -17,7 +17,11 @@ const nextConfig = {
     return [{ source: "/admin", destination: "/admin/existencias", permanent: false }];
   },
   async rewrites() {
-    const backend = (process.env.BACKEND_DEV_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "");
+    const configuredBackend = process.env.BACKEND_URL ?? process.env.BACKEND_DEV_URL;
+    if (process.env.VERCEL === "1" && !configuredBackend) {
+      throw new Error("Configura BACKEND_URL en Vercel con la URL pública del servicio Express en Render.");
+    }
+    const backend = (configuredBackend ?? "http://127.0.0.1:8000").replace(/\/+$/, "");
     return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }];
   },
 };

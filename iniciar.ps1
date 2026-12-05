@@ -32,8 +32,6 @@ try {
         }
     }
     [System.IO.File]::WriteAllText((Join-Path $PSScriptRoot '.env'), $settings)
-    New-Item -ItemType Directory -Path 'backend/almacenamiento' -Force | Out-Null
-
     docker compose up -d --build --wait --wait-timeout 240
     if ($LASTEXITCODE -ne 0) { throw 'No terminaron de arrancar los servicios. Revisa docker compose logs.' }
     $catalog = Invoke-RestMethod -Uri 'http://localhost:3002/api/v1/products?page_size=1' -TimeoutSec 20

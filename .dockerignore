@@ -6,6 +6,5 @@
 **/.next
 **/.venv
 **/__pycache__
-backend/almacenamiento
 **/*.dump
 **/*.log

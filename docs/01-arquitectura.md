@@ -1,8 +1,8 @@
 # Diseño inicial de Línea Kids Matías
 
-La versión de Expo 16 se describe en la [arquitectura vigente de Next.js, Express y PostgreSQL](expo16-arquitectura.md#arquitectura-de-despliegue-en-render).
+La versión de Expo 16 se describe en la [arquitectura vigente de Next.js, Express y PostgreSQL](expo16-arquitectura.md).
 
-Este documento conserva el diseño inicial del sistema de producción e inventario.
+Este documento conserva el diseño conceptual inicial del sistema de producción e inventario. No representa la estructura ejecutable de Expo 16; el backend actual está en `backend-express`.
 
 ## 1. Principios rectores
 
@@ -12,38 +12,21 @@ Este documento conserva el diseño inicial del sistema de producción e inventar
 - **Nada de CRUDs tontos:** ventas, producción y consumo de tela son operaciones de dominio transaccionales.
 - **Extensible donde aún no hay decisión:** tributación, comprobantes, estados, flujo de producción, tarifas.
 
-## 2. Estructura del backend (por dominio)
+## 2. Estructura actual de Expo 16
 
 ```text
-backend/
-├── app/
-│   ├── main.py
-│   ├── core/            # config, security, errors, logging
-│   ├── db/              # base declarativa, session/engine, pool
-│   ├── shared/          # utilidades de dominio (money, pagination, responses)
-│   ├── modules/
-│   │   ├── auth/
-│   │   ├── users/
-│   │   ├── customers/
-│   │   ├── catalog/     # products, variants, categories
-│   │   ├── inventory/   # stock por variante + movimientos
-│   │   ├── fabric/      # rollos, consumos, mermas, retazos
-│   │   ├── production/  # lotes, etapas, talleres
-│   │   ├── pricing/     # reglas de tarifas
-│   │   ├── orders/      # pedidos
-│   │   ├── sales/       # ventas
-│   │   ├── receipts/    # comprobantes (extensible)
-│   │   └── audit/
-│   └── api/v1/router.py
-├── alembic/             # migraciones (se versionan)
-├── tests/               # unit / integration / api
-├── pyproject.toml
-└── alembic.ini
+backend-express/
+├── server.js       # Express, middlewares y rutas
+├── auth.js         # autenticación y permisos
+├── catalog.js      # catálogo e inventario de productos
+├── shop.js         # tienda y pedidos
+├── staff.js        # cuentas de personal y auditoría
+├── operations.js   # operaciones del panel
+├── db.js           # PostgreSQL y datos iniciales
+└── schema.sql
 ```
 
-Cada módulo agrupa internamente: `models.py`, `schemas.py`, `repository.py`, `service.py`, `router.py`, `exceptions.py`.
-
-**Justificación:** con ~12 dominios acoplados por trazabilidad, agrupar por dominio evita "cajones de sastre". Las capas internas existen solo cuando aportan.
+La propuesta inicial planteaba separar los dominios en módulos. La implementación de Expo 16 conserva una API Express única y expone las rutas bajo `/api/v1`.
 
 ## 3. Flujo de datos
 
@@ -57,10 +40,10 @@ Cliente (Next.js / Android)
         ▼
    Repository (queries)
         ▼
-   SQLAlchemy / PostgreSQL
+   consultas parametrizadas / PostgreSQL
 ```
 
-- Middlewares transversales: CORS, rate limiting, request-id, logging, manejo global de errores, headers de seguridad.
+- Express valida solicitudes, autenticación y permisos antes de acceder a PostgreSQL.
 - El **Service** es dueño de la unidad de trabajo; el **Repository** solo ejecuta queries en la sesión activa.
 
 ## 4. Flujo crítico — VENTA

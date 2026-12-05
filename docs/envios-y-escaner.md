@@ -2,18 +2,9 @@
 
 ## Entregas
 
-Los envíos se coordinan por WhatsApp. El pedido guarda el nombre, teléfono y dirección
-de entrega mediante \`delivery_name\`, \`delivery_phone\` y \`delivery_address\`.
-
-El panel permite confirmar, cancelar y cerrar pedidos. Al confirmar se registra la
-venta y se descuenta stock. Al cerrar se conserva la venta y se marca el pedido como
-completado. Cada cliente consulta sus compras en Mis pedidos.
-
-La migración \`f81d06a231e4\` copia el contacto de entrega al pedido y retira las tablas
-\`shipments\` y \`shipment_events\`, las columnas \`tracking\` y \`dispatch_status\`,
-y el permiso \`orders:dispatch\`. Los endpoints de seguimiento y despacho se retiran.
-El historial de migraciones anteriores se conserva para poder actualizar cualquier
-instalación existente con \`alembic upgrade head\`.
+La información y el estado del pedido se gestionan desde la tienda. El backend Express
+no incluye un módulo de courier ni seguimiento de envíos; la coordinación de entregas
+se realiza por WhatsApp.
 
 ## Lector físico
 

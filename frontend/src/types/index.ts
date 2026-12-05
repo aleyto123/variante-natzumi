@@ -1,8 +1,6 @@
 /**
- * Tipos del dominio — espejo EXACTO de los schemas del backend FastAPI.
- * Fuente: los schemas de cada modulo (backend/app/modules) y
- * backend/app/shared/responses.py
- * No inventar campos: si el backend no lo devuelve, no existe aquí.
+ * Tipos del contrato HTTP de la API Express.
+ * Mantenerlos alineados con las respuestas implementadas en backend-express.
  */
 
 // ----------------------------- Envelope -----------------------------

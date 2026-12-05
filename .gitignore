@@ -1,6 +1,6 @@
 # ============================================================
 # Línea Kids Matías — .gitignore
-# Cubre: Python/FastAPI, Node/Next.js, secretos, BD, IDE, temporales
+# Cubre: Node/Next.js, secretos, BD, IDE, temporales
 # ============================================================
 
 # ------------------------------
@@ -33,29 +33,6 @@ credentials/
 secrets/
 
 # ------------------------------
-# Python / FastAPI
-# ------------------------------
-__pycache__/
-*.py[cod]
-*.pyo
-.Python
-*.so
-.venv/
-venv/
-env/
-ENV/
-*.egg-info/
-dist/
-build/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-.coverage.*
-htmlcov/
-.tox/
-.nox/
-
 # ------------------------------
 # Node.js / Next.js
 # ------------------------------
@@ -71,7 +48,6 @@ pnpm-debug.log*
 
 # ------------------------------
 # Base de datos (dumps locales, credenciales locales)
-# Las migraciones de Alembic SÍ se versionan (no se ignoran).
 # ------------------------------
 *.sqlite3
 *.sqlite
@@ -129,9 +105,6 @@ coverage/
 
 # Cache local de Vercel (no versionar)
 .vercel/
-
-# Fotografías cargadas por el negocio
-backend/almacenamiento/
 
 # Estado privado de la migración local a Docker
 .docker/

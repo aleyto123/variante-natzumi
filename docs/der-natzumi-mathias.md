@@ -2,6 +2,9 @@
 
 [Código Mermaid completo](der-natzumi-mathias.mmd) · [Diagrama vectorial](der-natzumi-mathias.svg)
 
+Este DER documenta la base del proyecto original; no representa el esquema actual de Express.
+Se conserva como referencia para inspeccionar y migrar el respaldo de PostgreSQL.
+
 Actualizado el 10 de noviembre de 2026 a partir de las tablas y restricciones reales de
 `mi_proyecto_db.public`, con la migración `f81d06a231e4` aplicada.
 Contiene **33 tablas de aplicación, 224 columnas y 49 claves foráneas**.
