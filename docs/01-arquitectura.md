@@ -1,7 +1,8 @@
-# Arquitectura — Línea Kids Matías
+# Diseño inicial de Línea Kids Matías
 
-> Estado: **FASE 1 — Diseño (pendiente de aprobación del negocio).**
-> No es código de producción. Sujeto a validación antes de implementar.
+La versión de Expo 16 se describe en la [arquitectura vigente de Next.js, Express y PostgreSQL](expo16-arquitectura.md#arquitectura-de-despliegue-en-render).
+
+Este documento conserva el diseño inicial del sistema de producción e inventario.
 
 ## 1. Principios rectores
 

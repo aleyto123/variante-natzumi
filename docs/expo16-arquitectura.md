@@ -9,17 +9,33 @@ La versión del laboratorio permite administrar productos, categorías, precios 
 | Operador logístico | Consulta y actualiza existencias por variante. |
 | Cliente | Consulta el catálogo y administra su perfil y sus pedidos. |
 
-## Arquitectura
+## Arquitectura de despliegue en Render
 
 ```mermaid
 flowchart LR
-    N["Navegador"] -- HTTPS --> W["Next.js · tienda y panel"]
-    W -- "/api/v1 · JSON y JWT" --> A["Express · API REST"]
-    A -- SQL parametrizado --> P[("PostgreSQL · datos persistentes")]
-    A -. consulta opcional .-> D["DeepSeek"]
+    G["GitHub · variante-natzumi / main"]
+    N["Navegador · clientes y trabajadores"]
+    D["DeepSeek · consultas opcionales"]
+    subgraph R["Render · región Oregon"]
+        E["Entrada pública · HTTPS en onrender.com"]
+        subgraph S["Servicio web Docker · natzumi-expo16"]
+            W["Next.js · tienda y panel · puerto 10000"]
+            A["Express · JavaScript en Node.js · puerto 8000"]
+        end
+        P[("PostgreSQL 17 · natzumi-expo16-db")]
+    end
+    G -. "Blueprint render.yaml · imagen Dockerfile.expo" .-> S
+    N -->|"HTTPS"| E
+    E -->|"Puerto del servicio"| W
+    W -->|"HTTP local · 127.0.0.1:8000 · /api/v1"| A
+    A -->|"Red privada · DATABASE_URL · SQL parametrizado"| P
+    A -. "HTTPS · DEEPSEEK_API_KEY" .-> D
 ```
 
-En Render, Next.js y Express se ejecutan como procesos distintos dentro del mismo servicio Docker. Next.js recibe las peticiones públicas y reenvía `/api/v1` por la red local a Express. PostgreSQL está en su propio servicio y solo Express usa su conexión. En desarrollo, Docker Compose ejecuta los tres componentes en contenedores separados.
+- Next.js y Express se ejecutan como dos procesos del mismo servicio Docker. El navegador usa la URL HTTPS de la tienda y Next.js reenvía `/api/v1` a Express dentro del contenedor.
+- Express verifica los JWT y los permisos, calcula los importes y actualiza PostgreSQL. La base tiene el acceso por Internet bloqueado en `render.yaml` y se conecta a Express por la red privada de Render.
+- `/api/v1/health` comprueba la ruta completa. Una solicitud entra por Next.js, llega a Express y ejecuta `SELECT 1` en PostgreSQL.
+- El Blueprint genera las contraseñas de demostración y el secreto JWT como variables del servicio. DeepSeek se activa al agregar su clave como variable de entorno.
 
 ## Modelo entidad-relación
 
@@ -51,8 +67,19 @@ Elegimos PostgreSQL porque los pedidos relacionan clientes, variantes, precios y
 
 El reto de la migración fue conservar el contrato de la web al reemplazar la API. Se mantuvieron las rutas `/api/v1` y la estructura `data` y `meta`. Para los reintentos de compra, Express identifica cada solicitud por su UUID y reutiliza el comprobante si ya registró ese pedido. Los ajustes de catálogo y pedidos quedan en la auditoría de PostgreSQL.
 
-## Despliegue
+## Publicar en Render
 
-El Blueprint `render.yaml` crea el servicio web y PostgreSQL en la misma región. La comprobación de salud pasa por Next.js y Express y ejecuta una consulta a la base. Render genera `JWT_SECRET` y conecta `DATABASE_URL` a la base privada. En el primer arranque se crean las cuentas `dueno`, `vendedor` y `operador`. Sus contraseñas corresponden a `OWNER_PASSWORD`, `SELLER_PASSWORD` y `OPERATOR_PASSWORD` en el panel de Render. [Blueprints de Render](https://render.com/docs/infrastructure-as-code)
+1. Inicia sesión en Render y conecta GitHub con acceso a `aleyto123/variante-natzumi`. [Conectar GitHub](https://render.com/docs/git-provider)
+2. En el panel, elige **New → Blueprint** y pulsa **Connect** junto al repositorio. Selecciona la rama `main` y el archivo `render.yaml` de la raíz. [Crear un Blueprint](https://render.com/docs/infrastructure-as-code)
+3. Confirma que Render va a crear el servicio web `natzumi-expo16` y la base `natzumi-expo16-db` con plan **Free**. Pulsa **Deploy Blueprint**.
+4. Abre la URL `onrender.com` que aparece en el servicio cuando el despliegue termine. Añade `/api/v1/health` para comprobar que la web, la API y la base responden. [Abrir la aplicación publicada](https://render.com/docs/your-first-deploy#6-open-your-app)
+5. En **Environment** del servicio, consulta `OWNER_PASSWORD`, `SELLER_PASSWORD` u `OPERATOR_PASSWORD` para entrar como `dueno`, `vendedor` u `operador`. En el primer arranque se crean esas cuentas.
+6. Si vas a mostrar Nami con IA, agrega `DEEPSEEK_API_KEY` en **Environment** y selecciona **Save and deploy**. [Variables de entorno](https://render.com/docs/configure-environment-variables)
 
-En la laptop, `iniciar.ps1` levanta la tienda en el puerto 3002. El `.env` local contiene la configuración y las contraseñas de las cuentas de demostración. Expo 16 usa una copia del respaldo activo para el trabajo local. En Render, la base nueva se inicializa con 10 productos, 378 unidades y 21 ventas simuladas. El archivo de demostración registra cantidades, fechas y montos de prueba.
+El primer arranque en Render inicializa la base con 10 productos, sus fotos, 378 unidades y 21 ventas simuladas. La base del plan Free tiene una vigencia de 30 días. [Límites del plan gratuito](https://render.com/docs/free#free-postgres)
+
+## Ejecutar localmente en equipo
+
+1. Extrae el ZIP del equipo o clona el repositorio.
+2. Abre Docker Desktop. Desde la raíz del proyecto en PowerShell, ejecuta `.\iniciar.ps1`.
+3. Abre [la tienda local](http://localhost:3002). El script crea el `.env` local con credenciales propias y la API inicializa los datos de demostración en PostgreSQL. Para entrar como `dueno`, consulta `LKM_SEED_OWNER_PASSWORD` en ese archivo.
