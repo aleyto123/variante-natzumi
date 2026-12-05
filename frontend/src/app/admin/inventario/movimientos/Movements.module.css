@@ -1,0 +1,89 @@
+.page { color: #251640; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 0 0 16px;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 100% 95%, #ecd2fa, transparent 43%);
+}
+.breadcrumb, .title, .toolbar, .filters, .pagination, .pagination nav, .pagination nav > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+.breadcrumb { color: #634682; font-size: 13px; margin-bottom: 18px; }
+.breadcrumb strong, .link { color: #8526b2; }
+.title { flex-wrap: nowrap; gap: 14px; margin-bottom: 20px; max-width: calc(100% - 160px); }
+.title > span, .metrics article > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 53px;
+  height: 53px;
+  border-radius: 15px;
+  color: #8b23ca;
+  background: linear-gradient(135deg,#f4dcff,#ead0fa);
+}
+.page .title h1 { font-size: clamp(28px,3vw,38px); margin: 0; }
+.page .title p { color: #58466f; margin: 4px 0 0; }
+.heroPhoto {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  right: 12px;
+  width: clamp(125px,15vw,220px);
+  height: auto;
+  filter: drop-shadow(0 10px 13px #7d42ad3d);
+}
+.metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; margin-right: clamp(130px,15vw,230px); }
+.metrics article, .card { border: 1px solid #f0e1f7; border-radius: 23px; background: #fffcffdf; box-shadow: 0 8px 21px #8550a314; }
+.metrics article { display: flex; align-items: center; gap: 10px; padding: 14px; min-height: 93px; }
+.metrics article > span { width: 43px; height: 43px; font-size: 24px; }
+.metrics article[data-metric=incoming] > span { color: #155ac2; background: #e7f0ff; }
+.metrics article[data-metric=outgoing] > span { color: #b62750; background: #ffe8ef; }
+.metrics strong, .metrics b { display: block; }
+.metrics b { font-size: clamp(21px,2vw,30px); line-height: 1.25; }
+.toolbar { justify-content: space-between; margin: 12px 0 17px; }
+.filters button, .view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #fffbff;
+  color: #53246f;
+  border: 1px solid #efdef7;
+}
+.filters svg, .pill svg, .stock svg { width: 16px; height: 16px; }
+.filters button[aria-pressed=true], .pagination button[aria-current] { background: linear-gradient(110deg,#bd48cb,#8c1bd2); color: white; border-color: transparent; }
+.page .toolbar select { width: auto; background: #fdf8ff; border-color: #efdef7; border-radius: 999px; }
+.card { padding: clamp(10px,1.2vw,17px); }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; min-width: 890px; border-collapse: collapse; text-align: left; font-size: 13px; }
+.table th { background: #f6edfb; color: #633289; text-transform: uppercase; font-size: 11px; white-space: nowrap; }
+.table :is(th,td) { padding: 9px; border-bottom: 1px solid #f0e8f4; }
+.table tbody tr:hover { background: #fbf1ff; }
+.table time { white-space: nowrap; }
+.table td img { width: 46px; height: 49px; background: #f5eafa; }
+.numeric { text-align: center; }
+.pill, .stock { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 3px 9px; min-width: 39px; border-radius: 999px; white-space: nowrap; font-weight: 700; color: #7026a4; background: #f0e1fb; }
+.pill[data-sign="-1"], .pill[data-type=OUT] { background: #ffe5ed; color: #b81c47; }
+.pill[data-sign="1"], .pill[data-type=IN], .stock { background: #e3f7e8; color: #166d3d; }
+.view { padding: 3px 9px; }
+.empty { text-align: center; height: 100px; color: #70588b; }
+.page .error { color: #a31b51; }
+.error button { text-decoration: underline; }
+.pagination { justify-content: space-between; min-height: 42px; padding: 12px 4px 0; color: #684d83; }
+.pagination button { min-width: 33px; min-height: 34px; border-radius: 11px; border: 1px solid #edddf7; background: #fff9ff; }
+@media (max-width: 1190px) {
+  .metrics { margin-right: 0; }
+  .title { max-width: 100%; }
+  .heroPhoto { display: none; }
+}
+@media (max-width: 750px) {
+  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .metrics article { padding: 10px; min-height: 74px; }
+  .metrics article > span { width: 33px; height: 33px; }
+  .metrics article svg { width: 19px; height: 19px; }
+}

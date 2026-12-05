@@ -1,0 +1,30 @@
+.page { color: #271740; padding-bottom: 24px; }
+.breadcrumb { display: flex; gap: 9px; align-items: center; margin-bottom: 17px; color: #6e5489; font-size: 13px; }
+.hero { display: flex; align-items: center; flex-wrap: wrap; gap: 17px; padding: 24px; margin-bottom: 19px; border-radius: 25px; border: 1px solid #fff; background: radial-gradient(ellipse at 100% 100%, #e3c7fa, transparent 48%), linear-gradient(110deg,#fce7f7,#f5e8ff); }
+.avatar, .shortcutIcon { display: grid; place-items: center; flex-shrink: 0; color: #9228be; background: linear-gradient(145deg,#fff1fb,#ebcef8); }
+.avatar { width: 64px; height: 64px; border: 2px solid #fff; border-radius: 21px; font-size: 30px; font-weight: 800; }
+.page .hero h1 { margin: 0; font-size: clamp(30px,3vw,38px); }
+.page .hero p { margin: 4px 0 0; color: #614b79; }
+.active { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; padding: 5px 11px; border-radius: 999px; background: #e4f7e9; color: #246942; font-weight: 700; }
+.active i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; align-items: stretch; }
+.card, .management, .security > section { padding: clamp(16px,2vw,24px); border: 1px solid #edddf4; border-radius: 22px; background: #fffcffeb; box-shadow: 0 8px 22px #77419410; }
+.security > section { height: 100%; margin-top: 0 !important; }
+.card h2 { display: flex; gap: 9px; align-items: center; }
+.card h2 svg { color: #9a22c6; }
+.details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+.details > div { padding: 12px; border-radius: 13px; background: #f7effc; min-width: 0; }
+.details dt { color: #6d5486; font-size: 12px; }
+.details dd { margin: 4px 0 0; overflow-wrap: anywhere; font-weight: 700; }
+.management { margin-top: 17px; }
+.links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.shortcut { display: flex; min-width: 0; align-items: center; gap: 11px; padding: 12px; border: 1px solid #ece0f5; border-radius: 15px; background: #fdf8ff; }
+.shortcut:hover { background: #f5e8fc; }
+.shortcutIcon { width: 42px; height: 42px; border-radius: 12px; }
+.shortcut small { display: block; color: #684f81; }
+.arrow { margin-left: auto; color: #9124bf; }
+@media (max-width: 950px) { .grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 620px) {
+  .links, .details { grid-template-columns: minmax(0,1fr); }
+  .active { margin-left: 0; }
+}

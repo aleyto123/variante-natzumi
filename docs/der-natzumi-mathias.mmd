@@ -1,0 +1,586 @@
+---
+config:
+  theme: base
+  look: neo
+  layout: dagre
+  fontFamily: "Segoe UI, Arial, sans-serif"
+  themeVariables:
+    darkMode: true
+    primaryTextColor: "#e2e8f0"
+    lineColor: "#a8bad7"
+  er:
+    fontSize: 12
+    entityPadding: 8
+    useMaxWidth: false
+    nodeSpacing: 38
+    rankSpacing: 55
+  themeCSS: |
+    .violeta { --neon: #b692ff; --vidrio: #282240; }
+    .cian { --neon: #52dcff; --vidrio: #173049; }
+    .rosa { --neon: #ff78c8; --vidrio: #39263e; }
+    .menta { --neon: #51f5b1; --vidrio: #19363b; }
+    .node .outer-path { filter: drop-shadow(0 0 3px var(--neon)) drop-shadow(0 0 7px var(--neon)); }
+    .node .outer-path path[stroke="none"] { fill: var(--vidrio) !important; }
+    .node .outer-path path[fill="none"] { stroke: var(--neon) !important; stroke-width: 2px; }
+    .node .row-rect-odd path[stroke="none"] { fill: var(--vidrio) !important; fill-opacity: .9; }
+    .node .row-rect-even path[stroke="none"] { fill: #13203b !important; fill-opacity: .9; }
+    .node .row-rect-odd path[fill="none"],
+    .node .row-rect-even path[fill="none"] { stroke: #ffffff26 !important; }
+    .node .divider { opacity: .25; }
+    .node .name .nodeLabel p,
+    .node .attribute-keys .nodeLabel p { color: var(--neon) !important; font-weight: 700; }
+    .node .name foreignObject { overflow: visible; }
+    .relationshipLine { stroke-width: 2px !important; }
+    .edgeLabel .labelBkg { background-color: #152338 !important; color: #e2e8f0 !important; }
+    .node .row-rect-odd path, .node .row-rect-even path { fill: none !important; stroke: none !important; }
+    .relationshipLine { stroke-dasharray: 5 4 !important; stroke-linecap: round; }
+    .relationshipLine.edge-pattern-solid { stroke-dasharray: none !important; }
+    .ambar { --neon: #ffd26a; --vidrio: #3a3024; }
+    .nodes g[id^="entity-categories-"][id*="---"] { display: none; }
+    .node[id*="-entity-permissions-"] { transform: translate(324px, 204px); }
+    .node[id*="-entity-permissions-"] .outer-path path { d: path("M -120 -84 H 120 Q 132 -84 132 -72 V 72 Q 132 84 120 84 H -120 Q -132 84 -132 72 V -72 Q -132 -84 -120 -84 Z"); }
+    .node[id*="-entity-role_permissions-"] { transform: translate(1008px, 204px); }
+    .node[id*="-entity-role_permissions-"] .outer-path path { d: path("M -132 -60 H 132 Q 144 -60 144 -48 V 48 Q 144 60 132 60 H -132 Q -144 60 -144 48 V -48 Q -144 -60 -132 -60 Z"); }
+    .node[id*="-entity-roles-"] { transform: translate(1680px, 204px); }
+    .node[id*="-entity-roles-"] .outer-path path { d: path("M -108 -84 H 108 Q 120 -84 120 -72 V 72 Q 120 84 108 84 H -108 Q -120 84 -120 72 V -72 Q -120 -84 -108 -84 Z"); }
+    .node[id*="-entity-user_roles-"] { transform: translate(2340px, 204px); }
+    .node[id*="-entity-user_roles-"] .outer-path path { d: path("M -108 -60 H 108 Q 120 -60 120 -48 V 48 Q 120 60 108 60 H -108 Q -120 60 -120 48 V -48 Q -120 -60 -108 -60 Z"); }
+    .node[id*="-entity-refresh_tokens-"] { transform: translate(2964px, 204px); }
+    .node[id*="-entity-refresh_tokens-"] .outer-path path { d: path("M -156 -132 H 156 Q 168 -132 168 -120 V 120 Q 168 132 156 132 H -156 Q -168 132 -168 120 V -120 Q -168 -132 -156 -132 Z"); }
+    .node[id*="-entity-categories-"] { transform: translate(324px, 660px); }
+    .node[id*="-entity-categories-"] .outer-path path { d: path("M -156 -132 H 156 Q 168 -132 168 -120 V 120 Q 168 132 156 132 H -156 Q -168 132 -168 120 V -120 Q -168 -132 -156 -132 Z"); }
+    .node[id*="-entity-products-"] { transform: translate(1008px, 660px); }
+    .node[id*="-entity-products-"] .outer-path path { d: path("M -156 -168 H 156 Q 168 -168 168 -156 V 156 Q 168 168 156 168 H -156 Q -168 168 -168 156 V -156 Q -168 -168 -156 -168 Z"); }
+    .node[id*="-entity-product_variants-"] { transform: translate(1680px, 660px); }
+    .node[id*="-entity-product_variants-"] .outer-path path { d: path("M -168 -180 H 168 Q 180 -180 180 -168 V 168 Q 180 180 168 180 H -168 Q -180 180 -180 168 V -168 Q -180 -180 -168 -180 Z"); }
+    .node[id*="-entity-users-"] { transform: translate(2340px, 660px); }
+    .node[id*="-entity-users-"] .outer-path path { d: path("M -168 -180 H 168 Q 180 -180 180 -168 V 168 Q 180 180 168 180 H -168 Q -180 180 -180 168 V -168 Q -180 -180 -168 -180 Z"); }
+    .node[id*="-entity-audit_events-"] { transform: translate(2964px, 660px); }
+    .node[id*="-entity-audit_events-"] .outer-path path { d: path("M -156 -132 H 156 Q 168 -132 168 -120 V 120 Q 168 132 156 132 H -156 Q -168 132 -168 120 V -120 Q -168 -132 -156 -132 Z"); }
+    .node[id*="-entity-product_images-"] { transform: translate(324px, 1248px); }
+    .node[id*="-entity-product_images-"] .outer-path path { d: path("M -156 -108 H 156 Q 168 -108 168 -96 V 96 Q 168 108 156 108 H -156 Q -168 108 -168 96 V -96 Q -168 -108 -156 -108 Z"); }
+    .node[id*="-entity-product_prices-"] { transform: translate(1008px, 1248px); }
+    .node[id*="-entity-product_prices-"] .outer-path path { d: path("M -216 -132 H 216 Q 228 -132 228 -120 V 120 Q 228 132 216 132 H -216 Q -228 132 -228 120 V -120 Q -228 -132 -216 -132 Z"); }
+    .node[id*="-entity-order_items-"] { transform: translate(1680px, 1248px); }
+    .node[id*="-entity-order_items-"] .outer-path path { d: path("M -168 -108 H 168 Q 180 -108 180 -96 V 96 Q 180 108 168 108 H -168 Q -180 108 -180 96 V -96 Q -180 -108 -168 -108 Z"); }
+    .node[id*="-entity-orders-"] { transform: translate(2340px, 1248px); }
+    .node[id*="-entity-orders-"] .outer-path path { d: path("M -204 -264 H 204 Q 216 -264 216 -252 V 252 Q 216 264 204 264 H -204 Q -216 264 -216 252 V -252 Q -216 -264 -204 -264 Z"); }
+    .node[id*="-entity-customers-"] { transform: translate(2964px, 1248px); }
+    .node[id*="-entity-customers-"] .outer-path path { d: path("M -168 -204 H 168 Q 180 -204 180 -192 V 192 Q 180 204 168 204 H -168 Q -180 204 -180 192 V -192 Q -180 -204 -168 -204 Z"); }
+    .node[id*="-entity-inventory-"] { transform: translate(324px, 1848px); }
+    .node[id*="-entity-inventory-"] .outer-path path { d: path("M -132 -96 H 132 Q 144 -96 144 -84 V 84 Q 144 96 132 96 H -132 Q -144 96 -144 84 V -84 Q -144 -96 -132 -96 Z"); }
+    .node[id*="-entity-inventory_movements-"] { transform: translate(1008px, 1848px); }
+    .node[id*="-entity-inventory_movements-"] .outer-path path { d: path("M -168 -192 H 168 Q 180 -192 180 -180 V 180 Q 180 192 168 192 H -168 Q -180 192 -180 180 V -180 Q -180 -192 -168 -192 Z"); }
+    .node[id*="-entity-price_lists-"] { transform: translate(1680px, 1848px); }
+    .node[id*="-entity-price_lists-"] .outer-path path { d: path("M -120 -132 H 120 Q 132 -132 132 -120 V 120 Q 132 132 120 132 H -120 Q -132 132 -132 120 V -120 Q -132 -132 -120 -132 Z"); }
+    .node[id*="-entity-price_history-"] { transform: translate(2340px, 1848px); }
+    .node[id*="-entity-price_history-"] .outer-path path { d: path("M -216 -180 H 216 Q 228 -180 228 -168 V 168 Q 228 180 216 180 H -216 Q -228 180 -228 168 V -168 Q -228 -180 -216 -180 Z"); }
+    .node[id*="-entity-sales-"] { transform: translate(2964px, 1848px); }
+    .node[id*="-entity-sales-"] .outer-path path { d: path("M -192 -108 H 192 Q 204 -108 204 -96 V 96 Q 204 108 192 108 H -192 Q -204 108 -204 96 V -96 Q -204 -108 -192 -108 Z"); }
+    .node[id*="-entity-fabrics-"] { transform: translate(324px, 2400px); }
+    .node[id*="-entity-fabrics-"] .outer-path path { d: path("M -156 -180 H 156 Q 168 -180 168 -168 V 168 Q 168 180 156 180 H -156 Q -168 180 -168 168 V -168 Q -168 -180 -156 -180 Z"); }
+    .node[id*="-entity-fabric_consumption-"] { transform: translate(1008px, 2400px); }
+    .node[id*="-entity-fabric_consumption-"] .outer-path path { d: path("M -192 -132 H 192 Q 204 -132 204 -120 V 120 Q 204 132 192 132 H -192 Q -204 132 -204 120 V -120 Q -204 -132 -192 -132 Z"); }
+    .node[id*="-entity-production_orders-"] { transform: translate(1680px, 2400px); }
+    .node[id*="-entity-production_orders-"] .outer-path path { d: path("M -168 -216 H 168 Q 180 -216 180 -204 V 204 Q 180 216 168 216 H -168 Q -180 216 -180 204 V -204 Q -180 -216 -168 -216 Z"); }
+    .node[id*="-entity-production_order_materials-"] { transform: translate(2340px, 2400px); }
+    .node[id*="-entity-production_order_materials-"] .outer-path path { d: path("M -216 -108 H 216 Q 228 -108 228 -96 V 96 Q 228 108 216 108 H -216 Q -228 108 -228 96 V -96 Q -228 -108 -216 -108 Z"); }
+    .node[id*="-entity-production_events-"] { transform: translate(2964px, 2400px); }
+    .node[id*="-entity-production_events-"] .outer-path path { d: path("M -156 -132 H 156 Q 168 -132 168 -120 V 120 Q 168 132 156 132 H -156 Q -168 132 -168 120 V -120 Q -168 -132 -156 -132 Z"); }
+    .node[id*="-entity-fabric_rolls-"] { transform: translate(324px, 2976px); }
+    .node[id*="-entity-fabric_rolls-"] .outer-path path { d: path("M -240 -168 H 240 Q 252 -168 252 -156 V 156 Q 252 168 240 168 H -240 Q -252 168 -252 156 V -156 Q -252 -168 -240 -168 Z"); }
+    .node[id*="-entity-fabric_cuts-"] { transform: translate(1008px, 2976px); }
+    .node[id*="-entity-fabric_cuts-"] .outer-path path { d: path("M -228 -180 H 228 Q 240 -180 240 -168 V 168 Q 240 180 228 180 H -228 Q -240 180 -240 168 V -168 Q -240 -180 -228 -180 Z"); }
+    .node[id*="-entity-fabric_quotes-"] { transform: translate(1680px, 2976px); }
+    .node[id*="-entity-fabric_quotes-"] .outer-path path { d: path("M -228 -216 H 228 Q 240 -216 240 -204 V 204 Q 240 216 228 216 H -228 Q -240 216 -240 204 V -204 Q -240 -216 -228 -216 Z"); }
+    .node[id*="-entity-suppliers-"] { transform: translate(2340px, 2976px); }
+    .node[id*="-entity-suppliers-"] .outer-path path { d: path("M -120 -108 H 120 Q 132 -108 132 -96 V 96 Q 132 108 120 108 H -120 Q -132 108 -132 96 V -96 Q -132 -108 -120 -108 Z"); }
+    .node[id*="-entity-complaint_books-"] { transform: translate(2964px, 2976px); }
+    .node[id*="-entity-complaint_books-"] .outer-path path { d: path("M -120 -60 H 120 Q 132 -60 132 -48 V 48 Q 132 60 120 60 H -120 Q -132 60 -132 48 V -48 Q -132 -60 -120 -60 Z"); }
+    .node[id*="-entity-complaints-"] { transform: translate(324px, 3564px); }
+    .node[id*="-entity-complaints-"] .outer-path path { d: path("M -180 -228 H 180 Q 192 -228 192 -216 V 216 Q 192 228 180 228 H -180 Q -192 228 -192 216 V -216 Q -192 -228 -180 -228 Z"); }
+    .node[id*="-entity-complaint_events-"] { transform: translate(1008px, 3564px); }
+    .node[id*="-entity-complaint_events-"] .outer-path path { d: path("M -156 -108 H 156 Q 168 -108 168 -96 V 96 Q 168 108 156 108 H -156 Q -168 108 -168 96 V -96 Q -168 -108 -156 -108 Z"); }
+    .node[id*="-entity-complaint_notifications-"] { transform: translate(1680px, 3564px); }
+    .node[id*="-entity-complaint_notifications-"] .outer-path path { d: path("M -144 -144 H 144 Q 156 -144 156 -132 V 132 Q 156 144 144 144 H -144 Q -156 144 -156 132 V -132 Q -156 -144 -144 -144 Z"); }
+    .relationshipLine[data-id="id_entity-permissions-0_entity-role_permissions-1_0"] { d: path("M 456 204 L 864 204"); }
+    g.edgeLabel:has(.label[data-id="id_entity-permissions-0_entity-role_permissions-1_0"]) { transform: translate(741.6px, 221.5px); }
+    .relationshipLine[data-id="id_entity-roles-2_entity-role_permissions-1_1"] { d: path("M 1560 204 L 1152 204"); }
+    g.edgeLabel:has(.label[data-id="id_entity-roles-2_entity-role_permissions-1_1"]) { transform: translate(1274.4px, 221.5px); }
+    .relationshipLine[data-id="id_entity-roles-2_entity-user_roles-3_2"] { d: path("M 1800 204 L 2220 204"); }
+    g.edgeLabel:has(.label[data-id="id_entity-roles-2_entity-user_roles-3_2"]) { transform: translate(2094px, 221.5px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-user_roles-3_3"] { d: path("M 2340 480 L 2340 264"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-user_roles-3_3"]) { transform: translate(2372.75px, 328.8px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-refresh_tokens-4_4"] { d: path("M 2520 660 L 2544 660 L 2544 360 L 2964 360 L 2964 336"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-refresh_tokens-4_4"]) { transform: translate(2838px, 377.5px); }
+    .relationshipLine[data-id="id_entity-categories-5_entity-categories-5_5"] { d: path("M 156 660 L 132 660 L 132 504 L 324 504 L 324 528"); }
+    g.edgeLabel:has(.label[data-id="id_entity-categories-5_entity-categories-5_5"]) { transform: translate(266.4px, 486.5px); }
+    .relationshipLine[data-id="id_entity-categories-5_entity-products-6_6"] { d: path("M 492 660 L 840 660"); }
+    g.edgeLabel:has(.label[data-id="id_entity-categories-5_entity-products-6_6"]) { transform: translate(735.6px, 677.5px); }
+    .relationshipLine[data-id="id_entity-products-6_entity-product_variants-7_7"] { d: path("M 1176 660 L 1500 660"); }
+    g.edgeLabel:has(.label[data-id="id_entity-products-6_entity-product_variants-7_7"]) { transform: translate(1402.8px, 677.5px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-audit_events-9_8"] { d: path("M 2520 684 L 2772 684 L 2772 660 L 2796 660"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-audit_events-9_8"]) { transform: translate(2696.4px, 701.5px); }
+    .relationshipLine[data-id="id_entity-products-6_entity-product_images-10_9"] { d: path("M 840 684 L 504 684 L 504 1116 L 324 1116 L 324 1140"); }
+    g.edgeLabel:has(.label[data-id="id_entity-products-6_entity-product_images-10_9"]) { transform: translate(378px, 1098.5px); }
+    .relationshipLine[data-id="id_entity-product_variants-7_entity-product_images-10_10"] { d: path("M 1500 684 L 1476 684 L 1476 1104 L 348 1104 L 348 1140"); }
+    g.edgeLabel:has(.label[data-id="id_entity-product_variants-7_entity-product_images-10_10"]) { transform: translate(686.4px, 1121.5px); }
+    .relationshipLine[data-id="id_entity-price_lists-17_entity-product_prices-11_11"] { d: path("M 1548 1848 L 1524 1848 L 1524 1404 L 1008 1404 L 1008 1380"); }
+    g.edgeLabel:has(.label[data-id="id_entity-price_lists-17_entity-product_prices-11_11"]) { transform: translate(1162.8px, 1421.5px); }
+    .relationshipLine[data-id="id_entity-product_variants-7_entity-product_prices-11_12"] { d: path("M 1500 636 L 1188 636 L 1188 1092 L 1008 1092 L 1008 1116"); }
+    g.edgeLabel:has(.label[data-id="id_entity-product_variants-7_entity-product_prices-11_12"]) { transform: translate(1062px, 1074.5px); }
+    .relationshipLine[data-id="id_entity-orders-13_entity-order_items-12_13"] { d: path("M 2124 1248 L 1860 1248"); }
+    g.edgeLabel:has(.label[data-id="id_entity-orders-13_entity-order_items-12_13"]) { transform: translate(1939.2px, 1265.5px); }
+    .relationshipLine[data-id="id_entity-product_variants-7_entity-order_items-12_14"] { d: path("M 1680 840 L 1680 1140"); }
+    g.edgeLabel:has(.label[data-id="id_entity-product_variants-7_entity-order_items-12_14"]) { transform: translate(1720.66px, 1050px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-orders-13_15"] { d: path("M 2340 840 L 2340 984"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-orders-13_15"]) { transform: translate(2384.45px, 940.8px); }
+    .relationshipLine[data-id="id_entity-customers-14_entity-orders-13_16"] { d: path("M 2784 1248 L 2556 1248"); }
+    g.edgeLabel:has(.label[data-id="id_entity-customers-14_entity-orders-13_16"]) { transform: translate(2624.4px, 1265.5px); }
+    .relationshipLine[data-id="id_entity-price_lists-17_entity-orders-13_17"] { d: path("M 1812 1848 L 1836 1848 L 1836 1536 L 2340 1536 L 2340 1512"); }
+    g.edgeLabel:has(.label[data-id="id_entity-price_lists-17_entity-orders-13_17"]) { transform: translate(2188.8px, 1553.5px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-customers-14_18"] { d: path("M 2520 636 L 2784 636 L 2784 1020 L 2964 1020 L 2964 1044"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-customers-14_18"]) { transform: translate(2910px, 1002.5px); }
+    .relationshipLine[data-id="id_entity-product_variants-7_entity-inventory-15_19"] { d: path("M 1500 708 L 1248 708 L 1248 1392 L 324 1392 L 324 1752"); }
+    g.edgeLabel:has(.label[data-id="id_entity-product_variants-7_entity-inventory-15_19"]) { transform: translate(364.664px, 1644px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-inventory_movements-16_20"] { d: path("M 2160 660 L 2136 660 L 2136 852 L 1488 852 L 1488 1632 L 1008 1632 L 1008 1656"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-inventory_movements-16_20"]) { transform: translate(1152px, 1614.5px); }
+    .relationshipLine[data-id="id_entity-product_variants-7_entity-inventory_movements-16_21"] { d: path("M 1500 612 L 1260 612 L 1260 1620 L 1032 1620 L 1032 1656"); }
+    g.edgeLabel:has(.label[data-id="id_entity-product_variants-7_entity-inventory_movements-16_21"]) { transform: translate(1072.66px, 1630.8px); }
+    .relationshipLine[data-id="id_entity-price_lists-17_entity-price_history-18_22"] { d: path("M 1812 1872 L 2088 1872 L 2088 1848 L 2112 1848"); }
+    g.edgeLabel:has(.label[data-id="id_entity-price_lists-17_entity-price_history-18_22"]) { transform: translate(2005.2px, 1889.5px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-price_history-18_23"] { d: path("M 2364 840 L 2364 864 L 2568 864 L 2568 1644 L 2340 1644 L 2340 1668"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-price_history-18_23"]) { transform: translate(2408.4px, 1626.5px); }
+    .relationshipLine[data-id="id_entity-product_variants-7_entity-price_history-18_24"] { d: path("M 1860 660 L 2112 660 L 2112 1524 L 2364 1524 L 2364 1668"); }
+    g.edgeLabel:has(.label[data-id="id_entity-product_variants-7_entity-price_history-18_24"]) { transform: translate(2323.34px, 1624.8px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-sales-19_25"] { d: path("M 2520 708 L 2772 708 L 2772 1716 L 2964 1716 L 2964 1740"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-sales-19_25"]) { transform: translate(2906.4px, 1698.5px); }
+    .relationshipLine[data-id="id_entity-orders-13_entity-sales-19_26"] { d: path("M 2556 1272 L 2580 1272 L 2580 1704 L 2988 1704 L 2988 1740"); }
+    g.edgeLabel:has(.label[data-id="id_entity-orders-13_entity-sales-19_26"]) { transform: translate(3024.48px, 1714.8px); }
+    .relationshipLine[data-id="id_entity-fabrics-20_entity-fabric_consumption-21_27"] { d: path("M 492 2400 L 804 2400"); }
+    g.edgeLabel:has(.label[data-id="id_entity-fabrics-20_entity-fabric_consumption-21_27"]) { transform: translate(710.4px, 2417.5px); }
+    .relationshipLine[data-id="id_entity-product_variants-7_entity-fabric_consumption-21_28"] { d: path("M 1500 732 L 1272 732 L 1272 2244 L 1008 2244 L 1008 2268"); }
+    g.edgeLabel:has(.label[data-id="id_entity-product_variants-7_entity-fabric_consumption-21_28"]) { transform: translate(1087.2px, 2226.5px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-production_orders-22_29"] { d: path("M 2160 684 L 1872 684 L 1872 1524 L 1824 1524 L 1824 2160 L 1680 2160 L 1680 2184"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-production_orders-22_29"]) { transform: translate(1723.2px, 2142.5px); }
+    .relationshipLine[data-id="id_entity-product_variants-7_entity-production_orders-22_30"] { d: path("M 1704 840 L 1704 864 L 1884 864 L 1884 2148 L 1704 2148 L 1704 2184"); }
+    g.edgeLabel:has(.label[data-id="id_entity-product_variants-7_entity-production_orders-22_30"]) { transform: translate(1830px, 2165.5px); }
+    .relationshipLine[data-id="id_entity-fabrics-20_entity-production_order_materials-23_31"] { d: path("M 492 2424 L 516 2424 L 516 2628 L 2088 2628 L 2088 2400 L 2112 2400"); }
+    g.edgeLabel:has(.label[data-id="id_entity-fabrics-20_entity-production_order_materials-23_31"]) { transform: translate(2051.05px, 2468.4px); }
+    .relationshipLine[data-id="id_entity-production_orders-22_entity-production_order_materials-23_32"] { d: path("M 1860 2400 L 1884 2400 L 1884 2424 L 2112 2424"); }
+    g.edgeLabel:has(.label[data-id="id_entity-production_orders-22_entity-production_order_materials-23_32"]) { transform: translate(2043.6px, 2406.5px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-production_events-24_33"] { d: path("M 2520 612 L 2532 612 L 2532 852 L 2748 852 L 2748 2244 L 2964 2244 L 2964 2268"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-production_events-24_33"]) { transform: translate(2899.2px, 2226.5px); }
+    .relationshipLine[data-id="id_entity-production_orders-22_entity-production_events-24_34"] { d: path("M 1860 2424 L 1884 2424 L 1884 2520 L 2772 2520 L 2772 2400 L 2796 2400"); }
+    g.edgeLabel:has(.label[data-id="id_entity-production_orders-22_entity-production_events-24_34"]) { transform: translate(2698.52px, 2436px); }
+    .relationshipLine[data-id="id_entity-fabrics-20_entity-fabric_rolls-25_35"] { d: path("M 324 2580 L 324 2808"); }
+    g.edgeLabel:has(.label[data-id="id_entity-fabrics-20_entity-fabric_rolls-25_35"]) { transform: translate(360.953px, 2739.6px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-fabric_cuts-26_36"] { d: path("M 2160 636 L 2100 636 L 2100 2748 L 1008 2748 L 1008 2796"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-fabric_cuts-26_36"]) { transform: translate(1052.45px, 2762.4px); }
+    .relationshipLine[data-id="id_entity-production_orders-22_entity-fabric_cuts-26_37"] { d: path("M 1500 2400 L 1224 2400 L 1224 2772 L 1032 2772 L 1032 2796"); }
+    g.edgeLabel:has(.label[data-id="id_entity-production_orders-22_entity-fabric_cuts-26_37"]) { transform: translate(1166.4px, 2754.5px); }
+    .relationshipLine[data-id="id_entity-fabric_rolls-25_entity-fabric_cuts-26_38"] { d: path("M 576 2976 L 768 2976"); }
+    g.edgeLabel:has(.label[data-id="id_entity-fabric_rolls-25_entity-fabric_cuts-26_38"]) { transform: translate(710.4px, 2993.5px); }
+    .relationshipLine[data-id="id_entity-fabric_rolls-25_entity-fabric_cuts-26_39"] { d: path("M 576 3000 L 768 3000"); }
+    g.edgeLabel:has(.label[data-id="id_entity-fabric_rolls-25_entity-fabric_cuts-26_39"]) { transform: translate(625.352px, 3000px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-fabric_quotes-27_40"] { d: path("M 2160 708 L 1896 708 L 1896 2388 L 1872 2388 L 1872 2736 L 1680 2736 L 1680 2760"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-fabric_quotes-27_40"]) { transform: translate(1737.6px, 2718.5px); }
+    .relationshipLine[data-id="id_entity-fabrics-20_entity-fabric_quotes-27_41"] { d: path("M 492 2376 L 792 2376 L 792 2724 L 1704 2724 L 1704 2760"); }
+    g.edgeLabel:has(.label[data-id="id_entity-fabrics-20_entity-fabric_quotes-27_41"]) { transform: translate(1667.05px, 2734.8px); }
+    .relationshipLine[data-id="id_entity-production_orders-22_entity-fabric_quotes-27_42"] { d: path("M 1680 2616 L 1680 2640 L 1656 2640 L 1656 2760"); }
+    g.edgeLabel:has(.label[data-id="id_entity-production_orders-22_entity-fabric_quotes-27_42"]) { transform: translate(1729.48px, 2676px); }
+    .relationshipLine[data-id="id_entity-fabric_rolls-25_entity-fabric_quotes-27_43"] { d: path("M 576 2952 L 600 2952 L 600 2784 L 1416 2784 L 1416 2976 L 1440 2976"); }
+    g.edgeLabel:has(.label[data-id="id_entity-fabric_rolls-25_entity-fabric_quotes-27_43"]) { transform: translate(1357.62px, 2918.4px); }
+    .relationshipLine[data-id="id_entity-suppliers-28_entity-fabric_quotes-27_44"] { d: path("M 2208 2976 L 1920 2976"); }
+    g.edgeLabel:has(.label[data-id="id_entity-suppliers-28_entity-fabric_quotes-27_44"]) { transform: translate(2006.4px, 2993.5px); }
+    .relationshipLine[data-id="id_entity-complaint_books-29_entity-complaints-30_45"] { d: path("M 2832 2976 L 2808 2976 L 2808 3312 L 324 3312 L 324 3336"); }
+    g.edgeLabel:has(.label[data-id="id_entity-complaint_books-29_entity-complaints-30_45"]) { transform: translate(1069.2px, 3329.5px); }
+    .relationshipLine[data-id="id_entity-users-8_entity-complaint_events-31_46"] { d: path("M 2160 612 L 1932 612 L 1932 3408 L 1008 3408 L 1008 3456"); }
+    g.edgeLabel:has(.label[data-id="id_entity-users-8_entity-complaint_events-31_46"]) { transform: translate(1043.43px, 3422.4px); }
+    .relationshipLine[data-id="id_entity-complaints-30_entity-complaint_events-31_47"] { d: path("M 516 3564 L 840 3564"); }
+    g.edgeLabel:has(.label[data-id="id_entity-complaints-30_entity-complaint_events-31_47"]) { transform: translate(742.8px, 3581.5px); }
+    .relationshipLine[data-id="id_entity-complaints-30_entity-complaint_notifications-32_48"] { d: path("M 516 3588 L 540 3588 L 540 3684 L 1500 3684 L 1500 3564 L 1524 3564"); }
+    g.edgeLabel:has(.label[data-id="id_entity-complaints-30_entity-complaint_notifications-32_48"]) { transform: translate(1449.51px, 3600px); }
+---
+erDiagram
+    direction LR
+    %% PostgreSQL public · f81d06a231e4
+    %% 33 tablas · 224 columnas · 49 FK
+    permissions {
+        integer id PK
+        varchar(100) code UK
+        varchar(255) description
+    }
+
+    role_permissions {
+        integer role_id PK, FK
+        integer permission_id PK, FK
+    }
+
+    roles {
+        integer id PK
+        varchar(50) code UK
+        varchar(100) name
+    }
+
+    user_roles {
+        integer user_id PK, FK
+        integer role_id PK, FK
+    }
+
+    refresh_tokens {
+        integer id PK
+        integer user_id FK
+        varchar(255) token_hash UK
+        timestamptz expires_at
+        timestamptz revoked_at "NULL"
+        timestamptz created_at
+    }
+
+    categories {
+        integer id PK
+        varchar(120) name UK
+        varchar(140) slug UK
+        integer parent_id FK "NULL"
+        boolean is_active
+        timestamptz created_at
+    }
+
+    products {
+        integer id PK
+        varchar(64) sku UK
+        varchar(200) name
+        text description "NULL"
+        integer category_id FK "NULL"
+        boolean is_active
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    product_variants {
+        integer id PK
+        integer product_id FK
+        varchar(64) sku UK
+        varchar(30) size
+        varchar(40) color
+        boolean is_active
+        timestamptz created_at
+        timestamptz label_printed_at "NULL"
+        varchar(32) barcode UK
+    }
+
+    users {
+        integer id PK
+        varchar(255) email UK
+        varchar(255) password_hash
+        varchar(255) full_name
+        boolean is_active
+        timestamptz created_at
+        timestamptz updated_at
+        varchar(100) username UK "NULL"
+        timestamptz last_login_at "NULL"
+    }
+
+    audit_events {
+        integer id PK
+        integer actor_id FK "NULL"
+        varchar(80) action
+        varchar(150) target
+        varchar(500) detail
+        timestamptz created_at
+    }
+
+    product_images {
+        integer id PK
+        integer product_id FK
+        integer variant_id FK "NULL"
+        varchar(500) url
+        integer position
+    }
+
+    product_prices {
+        integer id PK
+        integer variant_id FK
+        integer price_list_id FK
+        numeric price "numeric(12,2)"
+        numeric cost "NULL · numeric(12,2)"
+        timestamptz updated_at
+    }
+
+    order_items {
+        integer id PK
+        integer order_id FK
+        integer variant_id FK
+        integer quantity
+        numeric unit_price "numeric(12,2)"
+    }
+
+    orders {
+        integer id PK
+        varchar(40) code UK
+        integer customer_id FK "NULL"
+        integer price_list_id FK "NULL"
+        varchar(20) status
+        text notes "NULL"
+        numeric total "numeric(14,2)"
+        integer created_by FK "NULL"
+        timestamptz created_at
+        timestamptz confirmed_at "NULL"
+        timestamptz completed_at "NULL"
+        varchar(150) delivery_name "NULL"
+        varchar(40) delivery_phone "NULL"
+        varchar(300) delivery_address "NULL"
+    }
+
+    customers {
+        integer id PK
+        integer user_id FK, UK "NULL"
+        varchar(150) name
+        varchar(20) doc_type "NULL"
+        varchar(40) doc_number "NULL"
+        varchar(200) email "NULL"
+        varchar(40) phone "NULL"
+        varchar(300) address "NULL"
+        boolean is_active
+        timestamptz created_at
+    }
+
+    inventory {
+        integer id PK
+        integer variant_id FK, UK
+        integer quantity
+        timestamptz updated_at
+    }
+
+    inventory_movements {
+        integer id PK
+        integer variant_id FK
+        varchar(20) movement_type
+        integer quantity
+        integer balance_after
+        varchar(40) reference_type "NULL"
+        varchar(64) reference_id "NULL"
+        text reason "NULL"
+        integer user_id FK "NULL"
+        timestamptz created_at
+    }
+
+    price_lists {
+        integer id PK
+        varchar(40) code UK
+        varchar(120) name
+        varchar(3) currency
+        boolean is_active
+        timestamptz created_at
+    }
+
+    price_history {
+        integer id PK
+        integer variant_id FK
+        integer price_list_id FK
+        numeric old_price "NULL · numeric(12,2)"
+        numeric new_price "numeric(12,2)"
+        numeric old_cost "NULL · numeric(12,2)"
+        numeric new_cost "NULL · numeric(12,2)"
+        integer user_id FK "NULL"
+        timestamptz created_at
+    }
+
+    sales {
+        integer id PK
+        integer order_id FK, UK
+        numeric total "numeric(14,2)"
+        integer created_by FK "NULL"
+        timestamptz created_at
+    }
+
+    fabrics {
+        integer id PK
+        varchar(40) code UK
+        varchar(150) name
+        varchar(80) fabric_type "NULL"
+        varchar(50) color "NULL"
+        varchar(20) unit
+        varchar(150) supplier "NULL"
+        boolean is_active
+        timestamptz created_at
+    }
+
+    fabric_consumption {
+        integer id PK
+        integer variant_id FK
+        integer fabric_id FK
+        numeric meters_per_unit "numeric(8,3)"
+        text note "NULL"
+        timestamptz created_at
+    }
+
+    production_orders {
+        integer id PK
+        varchar(40) code UK
+        integer variant_id FK
+        integer quantity
+        varchar(20) status
+        text notes "NULL"
+        integer created_by FK "NULL"
+        timestamptz created_at
+        timestamptz started_at "NULL"
+        timestamptz completed_at "NULL"
+        varchar(30) workflow_stage "NULL"
+    }
+
+    production_order_materials {
+        integer id PK
+        integer order_id FK
+        integer fabric_id FK
+        numeric required_meters "numeric(12,3)"
+        numeric estimated_cost "NULL · numeric(14,2)"
+    }
+
+    production_events {
+        integer id PK
+        integer production_order_id FK
+        varchar(30) stage
+        text note
+        integer actor_id FK
+        timestamptz created_at
+    }
+
+    fabric_rolls {
+        integer id PK
+        integer fabric_id FK
+        varchar(60) code UK
+        numeric length_meters "numeric(10,2)"
+        numeric remaining_meters "numeric(10,2)"
+        numeric cost_per_meter "NULL · numeric(12,2)"
+        boolean is_active
+        timestamptz created_at
+    }
+
+    fabric_cuts {
+        integer id PK
+        integer production_order_id FK
+        integer roll_id FK
+        numeric net_meters "numeric(10,2)"
+        numeric waste_meters "numeric(10,2)"
+        numeric remnant_meters "numeric(10,2)"
+        integer remnant_roll_id FK, UK "NULL"
+        integer created_by FK
+        timestamptz created_at
+    }
+
+    fabric_quotes {
+        integer id PK
+        integer production_order_id FK
+        integer supplier_id FK
+        integer fabric_id FK
+        numeric meters "numeric(10,2)"
+        numeric price_per_meter "numeric(12,2)"
+        varchar(20) status
+        text notes
+        integer received_roll_id FK, UK "NULL"
+        integer created_by FK
+        timestamptz created_at
+    }
+
+    suppliers {
+        integer id PK
+        varchar(150) name UK
+        varchar(40) phone
+        text notes
+        boolean is_active
+    }
+
+    complaint_books {
+        varchar(24) code PK
+        bigint last_number
+    }
+
+    complaints {
+        uuid id PK
+        varchar(24) book_code FK
+        bigint number
+        varchar(64) case_number UK
+        uuid idempotency_key UK
+        varchar(64) request_digest
+        timestamptz submitted_at
+        varchar(8) kind "NULL"
+        varchar(32) status
+        varchar(24) form_version
+        json submission
+        json provider
+    }
+
+    complaint_events {
+        uuid id PK
+        uuid complaint_id FK
+        varchar(32) kind
+        integer actor_id FK "NULL"
+        timestamptz created_at
+    }
+
+    complaint_notifications {
+        uuid id PK
+        uuid complaint_id FK
+        varchar(32) kind
+        varchar(24) status
+        integer attempts
+        timestamptz next_attempt_at
+        timestamptz created_at
+    }
+
+    permissions ||--o{ role_permissions : "permission_id"
+    roles ||--o{ role_permissions : "role_id"
+    roles ||--o{ user_roles : "role_id"
+    users ||--o{ user_roles : "user_id"
+    users ||..o{ refresh_tokens : "user_id"
+    categories |o..o{ categories : "parent_id"
+    categories |o..o{ products : "category_id"
+    products ||..o{ product_variants : "product_id"
+    users |o..o{ audit_events : "actor_id"
+    products ||..o{ product_images : "product_id"
+    product_variants |o..o{ product_images : "variant_id"
+    price_lists ||..o{ product_prices : "price_list_id"
+    product_variants ||..o{ product_prices : "variant_id"
+    orders ||..o{ order_items : "order_id"
+    product_variants ||..o{ order_items : "variant_id"
+    users |o..o{ orders : "created_by"
+    customers |o..o{ orders : "customer_id"
+    price_lists |o..o{ orders : "price_list_id"
+    users |o..o| customers : "user_id"
+    product_variants ||..o| inventory : "variant_id"
+    users |o..o{ inventory_movements : "user_id"
+    product_variants ||..o{ inventory_movements : "variant_id"
+    price_lists ||..o{ price_history : "price_list_id"
+    users |o..o{ price_history : "user_id"
+    product_variants ||..o{ price_history : "variant_id"
+    users |o..o{ sales : "created_by"
+    orders ||..o| sales : "order_id"
+    fabrics ||..o{ fabric_consumption : "fabric_id"
+    product_variants ||..o{ fabric_consumption : "variant_id"
+    users |o..o{ production_orders : "created_by"
+    product_variants ||..o{ production_orders : "variant_id"
+    fabrics ||..o{ production_order_materials : "fabric_id"
+    production_orders ||..o{ production_order_materials : "order_id"
+    users ||..o{ production_events : "actor_id"
+    production_orders ||..o{ production_events : "production_order_id"
+    fabrics ||..o{ fabric_rolls : "fabric_id"
+    users ||..o{ fabric_cuts : "created_by"
+    production_orders ||..o{ fabric_cuts : "production_order_id"
+    fabric_rolls |o..o| fabric_cuts : "remnant_roll_id"
+    fabric_rolls ||..o{ fabric_cuts : "roll_id"
+    users ||..o{ fabric_quotes : "created_by"
+    fabrics ||..o{ fabric_quotes : "fabric_id"
+    production_orders ||..o{ fabric_quotes : "production_order_id"
+    fabric_rolls |o..o| fabric_quotes : "received_roll_id"
+    suppliers ||..o{ fabric_quotes : "supplier_id"
+    complaint_books ||..o{ complaints : "book_code"
+    users |o..o{ complaint_events : "actor_id"
+    complaints ||..o{ complaint_events : "complaint_id"
+    complaints ||..o{ complaint_notifications : "complaint_id"
+
+    class permissions,role_permissions,roles,user_roles,refresh_tokens,users,audit_events violeta
+    class categories,products,product_variants,product_images,inventory,inventory_movements menta
+    class product_prices,order_items,orders,customers,price_lists,price_history,sales cian
+    class fabrics,fabric_consumption,production_orders,production_order_materials,production_events,fabric_rolls,fabric_cuts,fabric_quotes,suppliers rosa
+    class complaint_books,complaints,complaint_events,complaint_notifications ambar

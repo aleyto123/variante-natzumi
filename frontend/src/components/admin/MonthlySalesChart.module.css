@@ -1,0 +1,156 @@
+.figure {
+  margin: 0;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: #66748f;
+  font-size: 12px;
+}
+
+.caption strong {
+  font-size: 18px;
+  color: #152342;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  min-width: 0;
+  margin: 30px 0 38px;
+}
+
+.axis {
+  position: relative;
+  height: 160px;
+  color: #66748f;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.axis span {
+  position: absolute;
+  right: 10px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.plot {
+  position: relative;
+  min-width: 0;
+  height: 160px;
+  border-left: 1px solid #dce1eb;
+  border-bottom: 1px solid #aeb9cd;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grid span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #e5e8f0;
+}
+
+.columns {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  height: 100%;
+  padding: 0 9px;
+}
+
+.column {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+}
+
+.barArea {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.bar {
+  flex-shrink: 0;
+  width: min(100%, 40px);
+  border-radius: 7px 7px 0 0;
+  background: linear-gradient(0deg, #e8259e, #9547e8);
+}
+
+.bar[data-zero="true"] {
+  position: relative;
+}
+
+.bar[data-zero="true"]::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 2px solid #9547e8;
+  content: "";
+}
+
+.value {
+  flex-shrink: 0;
+  margin-bottom: 7px;
+  color: #653790;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.month {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #5d6d8a;
+  font-size: 11px;
+}
+
+.figure .period {
+  margin: 0;
+  color: #7886a3;
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  .chart {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .columns {
+    gap: 5px;
+    padding: 0 5px;
+  }
+
+  .value {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    font-size: 9px;
+    text-align: center;
+    white-space: nowrap;
+  }
+}

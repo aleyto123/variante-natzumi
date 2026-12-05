@@ -1,0 +1,9 @@
+Photographs (temporary visual references, Unsplash License):
+girl.jpg — https://images.unsplash.com/photo-1519457431-44ccd64a579b
+kids.jpg — https://images.unsplash.com/photo-1519238263530-99bdd11df2ea
+boy.jpg — https://images.unsplash.com/photo-1503919005314-30d93d07d823
+clothes.jpg — https://images.unsplash.com/photo-1489987707025-afc232f7ea0f
+License: https://unsplash.com/license
+Fonts: Lilita One and Nunito from Google Fonts; licenses included.
+Product names, displayed prices, size chart and contact copy: supplied by the project owner.
+Homepage selection is local browser state; no inventory or order API mutation.

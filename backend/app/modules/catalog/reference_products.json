@@ -1,0 +1,182 @@
+[
+  {
+    "id": "vestido-mariposa",
+    "name": "Vestido Mariposa",
+    "category": "Vestidos",
+    "collection": "girls",
+    "colors": [
+      "Rosa"
+    ],
+    "sizes": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "price": "39.90",
+    "image": "vestido-mariposa.webp",
+    "stock_per_variant": 10
+  },
+  {
+    "id": "polo-good-vibes",
+    "name": "Polo Good Vibes",
+    "category": "Polos",
+    "collection": "girls",
+    "colors": [
+      "Lila"
+    ],
+    "sizes": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "price": "29.90",
+    "image": "polo-good-vibes.webp",
+    "stock_per_variant": 10
+  },
+  {
+    "id": "casaca-sweet-girl",
+    "name": "Casaca Sweet Girl",
+    "category": "Casacas",
+    "collection": "girls",
+    "colors": [
+      "Rosa"
+    ],
+    "sizes": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "price": "55.90",
+    "image": "casaca-sweet-girl.webp",
+    "stock_per_variant": 10
+  },
+  {
+    "id": "vestido-flores",
+    "name": "Vestido Flores de Campo",
+    "category": "Vestidos",
+    "collection": "girls",
+    "colors": [
+      "Rosa"
+    ],
+    "sizes": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "price": "42.90",
+    "image": "vestido-flores.webp",
+    "stock_per_variant": 10
+  },
+  {
+    "id": "polera-osito",
+    "name": "Polera Osito",
+    "category": "Poleras",
+    "collection": "girls",
+    "colors": [
+      "Lila"
+    ],
+    "sizes": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "price": "34.90",
+    "image": "polera-osito.webp",
+    "stock_per_variant": 10
+  },
+  {
+    "id": "polo-dinosaurio",
+    "name": "Polo Dinosaurio ROAR",
+    "category": "Polos",
+    "collection": "boys",
+    "colors": [
+      "Verde"
+    ],
+    "sizes": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "price": "29.90",
+    "image": "polo-dinosaurio.webp",
+    "stock_per_variant": 10
+  },
+  {
+    "id": "conjunto-tiburon",
+    "name": "Conjunto Tiburón",
+    "category": "Conjuntos",
+    "collection": "boys",
+    "colors": [
+      "Azul"
+    ],
+    "sizes": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "price": "42.90",
+    "image": "conjunto-tiburon.webp",
+    "stock_per_variant": 10
+  },
+  {
+    "id": "polo-gamer",
+    "name": "Polo Level Up Gamer",
+    "category": "Polos",
+    "collection": "boys",
+    "colors": [
+      "Negro"
+    ],
+    "sizes": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "price": "27.90",
+    "image": "polo-gamer.webp",
+    "stock_per_variant": 10
+  },
+  {
+    "id": "pantalon-cargo",
+    "name": "Pantalón Cargo Adventure",
+    "category": "Pantalones",
+    "collection": "boys",
+    "colors": [
+      "Azul marino"
+    ],
+    "sizes": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "price": "49.90",
+    "image": "pantalon-cargo.webp",
+    "stock_per_variant": 10
+  },
+  {
+    "id": "polera-dinosaurio",
+    "name": "Polera Dinosaurio",
+    "category": "Poleras",
+    "collection": "boys",
+    "colors": [
+      "Azul marino"
+    ],
+    "sizes": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "price": "34.90",
+    "image": "polera-dinosaurio.webp",
+    "stock_per_variant": 10
+  }
+]

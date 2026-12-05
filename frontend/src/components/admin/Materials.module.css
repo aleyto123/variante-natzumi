@@ -1,0 +1,16 @@
+.table th:nth-child(3) { min-width: 145px; }
+.table td:last-child, .table th:last-child { text-align: center; }
+.detail {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 38px;
+  border: 1px solid #ead8f5;
+  border-radius: 13px;
+  color: #7e1eb3;
+  background: #faf2ff;
+}
+.detail:hover, .detail[aria-expanded=true] { background: #f1ddfa; }
+.table .detailRow { text-align: left; white-space: normal; padding: 12px; background: #fbf3ff; }
+.detailRow span { display: inline-block; margin-left: 14px; color: #5d4275; }
+.remnant { display: block; color: #754691; }

@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #ffffff;
+  color: #323745; /* ink-900 */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Contenedor estándar de la app */
+.container-app {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+/* El mismo control para filtros y formularios de la tienda y del panel. */
+select:not([multiple], [size]) {
+  --select-surface: #fff9ff;
+  --select-border: #e2c8f2;
+  --select-ink: #4e345f;
+  --select-end: 43px;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='13' fill='%23f1e1fb'/%3E%3Cpath d='m9 11 4 4 4-4' fill='none' stroke='%2374319f' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7'/%3E%3C/svg%3E");
+  --select-arrow: var(--select-chevron);
+  appearance: none;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: 7px var(--select-end) 7px var(--select-start, 13px) !important;
+  border: 1px solid var(--select-border) !important;
+  border-radius: 999px !important;
+  background: var(--select-surface) var(--select-arrow) no-repeat right 9px center / 26px 26px !important;
+  box-shadow: 0 4px 10px #a77ab414;
+  color: var(--select-ink) !important;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+select:not([multiple], [size], :disabled):hover {
+  --select-surface: #fcf3ff;
+  --select-border: #c98de9;
+}
+select:not([multiple], [size]):focus-visible {
+  outline: 2px solid #a970e7;
+  outline-offset: 2px;
+}
+select:not([multiple], [size]):disabled {
+  --select-surface: #f4edf7;
+  --select-ink: #75647e;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+select:not([multiple], [size]):is([aria-invalid=true], :user-invalid) { --select-border: #bc4670; }
+
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  select:not([multiple], [size]),
+  select:not([multiple], [size])::picker(select) {
+    appearance: base-select;
+  }
+  select:not([multiple], [size]) {
+    --select-end: 9px;
+    --select-arrow: none;
+    align-items: center;
+    gap: 8px;
+  }
+  select:not([multiple], [size]):open {
+    --select-surface: #fcf3ff;
+    --select-border: #c98de9;
+  }
+  select:not([multiple], [size])::picker-icon {
+    content: "";
+    flex: 0 0 26px;
+    inline-size: 26px;
+    block-size: 26px;
+    margin-inline-start: auto;
+    background: var(--select-chevron) no-repeat center / contain;
+  }
+  select:not([multiple], [size]):open::picker-icon { transform: rotate(180deg); }
+  select:not([multiple], [size])::picker(select) {
+    margin-block: 8px;
+    max-block-size: min(20rem, 55dvh);
+    max-inline-size: min(32rem, calc(100vw - 24px));
+    overflow: auto;
+    padding: 6px;
+    border: 1px solid #e6d2f3;
+    border-radius: 17px;
+    background: #fffcff;
+    box-shadow: 0 12px 28px #50226826, 0 3px 8px #50226812;
+    color: #4e345f;
+    font: inherit;
+  }
+  select:not([multiple], [size]) option {
+    align-items: center;
+    gap: 8px;
+    min-block-size: 39px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  select:not([multiple], [size]) option + option { margin-block-start: 3px; }
+  select:not([multiple], [size]) option:checked {
+    background: #f5e7fb;
+    color: #702490;
+    font-weight: 800;
+  }
+  select:not([multiple], [size]) option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: #9638be;
+  }
+  select:not([multiple], [size]) option:hover:not(:disabled) { background: #f6eefb; }
+  select:not([multiple], [size]) option:focus-visible {
+    outline: 2px solid #ad65d2;
+    outline-offset: -2px;
+  }
+  select:not([multiple], [size]) option:disabled { color: #75647e; }
+}
+
+@media (forced-colors: active) {
+  select:not([multiple], [size]) {
+    appearance: auto;
+    --select-end: 12px;
+    --select-surface: Field;
+    --select-border: ButtonText;
+    --select-ink: FieldText;
+    --select-arrow: none;
+  }
+}

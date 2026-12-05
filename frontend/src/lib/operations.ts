@@ -1,0 +1,17 @@
+import { api } from "./api";
+export type Staff = { id: number; avatar_id?: number | null; username?: string; full_name: string; email: string; roles: string[]; permissions: string[]; is_active: boolean; last_login_at: string | null };
+export type Fabric = { id: number; code: string; name: string; color: string | null; supplier: string | null };
+export type Roll = { id: number; fabric_id: number; code: string; length_meters: string; remaining_meters: string; cost_per_meter: string | null };
+export type Batch = { id: number; code: string; variant_id: number; quantity: number; status: string; workflow_stage: string | null; notes: string | null; created_at: string; materials?: {fabric_id:number; required_meters:string; estimated_cost:string|null}[] };
+export type Supplier = { id: number; name: string; phone: string; notes: string };
+export type Quote = { id: number; production_order_id: number; supplier_id: number; fabric_id: number; meters: string; price_per_meter: string; status: string; notes: string };
+export type Cut = {id:number;production_order_id:number;roll_id:number;net_meters:string;waste_meters:string;remnant_meters:string};
+export type ShopVariant = { id:number; sku:string; size:string;color:string;price:string;stock:number };
+export type ShopProduct = {id:string;name:string;price:string;variants:ShopVariant[]};
+export type Customer = {id:number;name:string;email:string;phone:string};
+export type Order = {id:number;code:string;status:string;delivery_name?:string|null;delivery_phone?:string|null;delivery_address?:string|null;total:string;created_at:string;customer_id:number|null;items?: {name?:string;size?:string;color?:string;quantity:number;unit_price:string}[]};
+export type Overview = { sales_total:string;sales_count:number;customers:number;pending_orders:number;stock_units:number;active_production:number;fabric_meters:string;purchases_total:string;net_meters:string;waste_meters:string;remnant_meters:string;monthly:{month:string;total:string}[];top_products:{name:string;quantity:number;total:string}[] };
+export const money = (value: string | number) => new Intl.NumberFormat("es-PE", {style:"currency",currency:"PEN"}).format(Number(value));
+export const STAGES: Record<string,string> = {NEGOTIATION:"Negociación y compra", MATERIAL_READY:"Material disponible", CUTTING:"Corte", SEWING:"Costura", PRINTING:"Estampado / acabado", QUALITY:"Control de calidad", READY_TO_STOCK:"Listo para almacén", COMPLETED:"Completado"};
+export const errorMessage = (error: unknown) => error instanceof Error ? error.message : "No se pudo completar la operación.";
+export const loadList = async <T>(path:string) => (await api.get<T[]>(path)).data;

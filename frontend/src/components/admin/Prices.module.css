@@ -1,0 +1,44 @@
+.page { position: relative; isolation: isolate; min-height: calc(100svh - 115px); padding: 15px 0 42px; color: #281240; }
+.page::before {
+  content: ""; position: absolute; inset: -10px 0 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 60% 26% at 0% 111%,#e9cff7 94%,transparent 96%),
+    radial-gradient(ellipse 57% 32% at 100% 115%,#e8d9fb 94%,transparent 96%),
+    radial-gradient(ellipse 23% 58% at 112% 56%,#eddefa 94%,transparent 96%);
+}
+.heading { display: flex; align-items: flex-start; gap: 17px; margin: 0 8px 23px; }
+.page .heading h1 { display: inline-block; position: relative; margin: 0; font-size: clamp(27px,2.7vw,37px); }
+.page .heading p { margin: 4px 0 0; color: #694b87; }
+.tagIcon { display: inline-block; position: relative; width: 24px; height: 18px; border: 2px solid currentColor; border-radius: 4px; color: #a329d6; transform: rotate(-45deg); flex-shrink: 0; }
+.tagIcon::after { content: ""; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: currentColor; right: 3px; top: calc(50% - 2px); }
+.heading > .tagIcon { margin-top: 9px; }
+.rays { position: absolute; width: 13px; height: 4px; border-radius: 5px; background: currentColor; color: #dd3bc4; transform: rotate(-39deg); }
+.rays::before, .rays::after { content: ""; position: absolute; width: 10px; height: 4px; border-radius: 5px; background: currentColor; }
+.rays::before { left: -5px; top: -9px; transform: rotate(-48deg); }
+.rays::after { left: 0; top: 11px; transform: rotate(41deg); }
+.heading .rays { top: 4px; right: -23px; }
+.card { display: grid; grid-template-columns: clamp(125px,16vw,177px) minmax(0,1fr); gap: 23px; align-items: center; padding: 18px 21px 22px; background: #fffcffb8; border: 1px solid #eaddf8; border-radius: 23px; box-shadow: 0 12px 23px #8a49ba21; }
+.form { display: grid; gap: 11px; }
+.page .form label { color: #32164b; font-weight: 700; }
+.page .form :is(select,input) { background: #fcf8ff; border-color: #e0cef5; border-radius: 12px; color: #462c60; font-weight: 400; padding-block: 7px; }
+.amount { display: flex; align-items: stretch; border: 1px solid #e0cef5; border-radius: 12px; background: #fcf8ff; }
+.amount > span { display: grid; place-items: center; min-width: 42px; padding-inline: 8px; background: #f0e4fa; border-radius: 11px 0 0 11px; }
+.page .amount input { border: 0; background: transparent; }
+.page .amount input::placeholder { color: #8466a0; }
+.publish { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 38px; border-radius: 14px; margin-top: 7px; background: linear-gradient(108deg,#c730cc,#7210b7); color: #fff; font-weight: 800; }
+.publish .tagIcon { width: 15px; height: 11px; border-radius: 2px; color: inherit; }
+.publish .tagIcon::after { width: 3px; height: 3px; right: 1px; }
+.publish:hover:enabled { filter: brightness(1.08); }
+.art { position: relative; width: 100%; height: 143px; }
+.cloud { position: absolute; bottom: 12px; left: 5%; right: 5%; height: 30px; border-radius: 36px; background: linear-gradient(#f3eafa,#ebdaf7); }
+.cloud::before, .cloud::after { content: ""; position: absolute; bottom: 8px; width: 49px; height: 44px; border-radius: 48%; background: #f0e4f9; }
+.cloud::before { left: 13px; }.cloud::after { right: 18px; }
+.loop { position: absolute; top: 33px; left: 59%; width: 23px; height: 23px; border: 3px solid #573279; border-radius: 50%; }
+.decorativeTag { position: absolute; z-index: 1; display: grid; align-items: end; justify-items: center; padding-bottom: 6px; top: 30px; left: 30%; width: 61px; height: 86px; transform: rotate(24deg); clip-path: polygon(0 26%,37% 0,68% 0,100% 26%,100% 87%,90% 100%,10% 100%,0 87%); background: linear-gradient(120deg,#d284f1,#9c3ce0 65%,#7416bd); color: white; font: 800 45px/1 sans-serif; }
+.decorativeTag::before { content: ""; width: 9px; height: 9px; position: absolute; top: 13px; border-radius: 50%; background: #f7e8ff; box-shadow: inset 1px 1px 2px #7130a3; }
+.art .rays { top: 24px; right: 17%; color: #c835d7; }
+.page .error, .page .notice { margin: 0; }.page .error { color: #a91e55; }.page .notice { color: #20693f; }
+@media (max-width: 600px) {
+  .card { grid-template-columns: minmax(0,1fr); gap: 8px; padding: 15px; }
+  .art { width: 140px; height: 128px; justify-self: center; }
+  .heading { margin-inline: 0; gap: 11px; }
+}

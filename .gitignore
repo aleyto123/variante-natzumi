@@ -1,0 +1,142 @@
+# ============================================================
+# Línea Kids Matías — .gitignore
+# Cubre: Python/FastAPI, Node/Next.js, secretos, BD, IDE, temporales
+# ============================================================
+
+# ------------------------------
+# Variables de entorno y secretos
+# ------------------------------
+.env
+.env.*
+*.env
+*.env.*
+.envrc
+env.example
+env.sample
+env.template
+.npmrc
+.pypirc
+.netrc
+.aws/
+.ssh/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+secrets.json
+service-account*.json
+credentials/
+secrets/
+
+# ------------------------------
+# Python / FastAPI
+# ------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.so
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ------------------------------
+# Node.js / Next.js
+# ------------------------------
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ------------------------------
+# Base de datos (dumps locales, credenciales locales)
+# Las migraciones de Alembic SÍ se versionan (no se ignoran).
+# ------------------------------
+*.sqlite3
+*.sqlite
+*.db
+*.dump
+*.backup
+pg_dump_*.sql
+*.sql.gz
+backups/
+
+# ------------------------------
+# Logs y temporales
+# ------------------------------
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# ------------------------------
+# IDE / editor
+# ------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ------------------------------
+# Sistema operativo
+# ------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------------------------------
+# Herramientas del asistente
+# ------------------------------
+.continue/
+.codex/
+/REGLAS.md
+/docs/prompt-maestro.md
+/vg.md
+
+# ------------------------------
+# Otros
+# ------------------------------
+*.pid
+*.seed
+.coverage
+coverage/
+
+# Cache local de Vercel (no versionar)
+.vercel/
+
+# Fotografías cargadas por el negocio
+backend/almacenamiento/
+
+# Estado privado de la migración local a Docker
+.docker/
+
+# Archivos locales de Android
+/android/
+*.apk
+local.properties
