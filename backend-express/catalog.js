@@ -3,6 +3,7 @@ import { z } from "zod";
 import { allow, authenticate } from "./auth.js";
 import { addVariant, pool, record, transaction } from "./db.js";
 import { HttpError, id, paginate, read, send, text } from "./http.js";
+import { deleteImage, receiveImage, uploadImage, validateImage } from "./media.js";
 
 export const catalog = express.Router();
 const write = [authenticate, allow("catalog:write")];
@@ -122,11 +123,71 @@ catalog.patch("/products/:id", ...write, async (req, res) => {
 catalog.delete("/products/:id", ...write, async (req, res) => {
   const entryId = read(id, req.params.id);
   const row = await transaction(async (db) => {
+    found((await db.query("SELECT id FROM products WHERE id=$1 FOR UPDATE", [entryId])).rows[0]);
+    const { rowCount } = await db.query(
+      "SELECT 1 FROM product_images WHERE product_id=$1 AND cloudinary_public_id IS NOT NULL LIMIT 1",
+      [entryId],
+    );
+    if (rowCount) throw new HttpError(409, "Elimina primero las fotografías alojadas en Cloudinary.");
     const deleted = found((await db.query("DELETE FROM products WHERE id = $1 RETURNING id,name", [entryId])).rows[0]);
     await record(db, req.user.id, "catalog.product.delete", entryId);
     return deleted;
   });
   send(res, { ...row, deleted: true });
+});
+
+catalog.post("/products/:id/images/upload", ...write, receiveImage, async (req, res) => {
+  const productId = read(id, req.params.id);
+  if (!req.file) throw new HttpError(422, "Selecciona una imagen para subir.");
+  const format = validateImage(req.file);
+  const variantId = req.body.variant_id ? read(id, req.body.variant_id) : null;
+  let uploaded;
+  try {
+    const image = await transaction(async (db) => {
+      found((await db.query("SELECT id FROM products WHERE id=$1 FOR UPDATE", [productId])).rows[0]);
+      if (variantId !== null) {
+        found((await db.query(
+          "SELECT id FROM product_variants WHERE id=$1 AND product_id=$2 FOR KEY SHARE",
+          [variantId, productId],
+        )).rows[0]);
+      }
+      uploaded = await uploadImage(req.file.buffer, format);
+      const { rows: [saved] } = await db.query(
+        `INSERT INTO product_images (product_id,variant_id,url,position,cloudinary_public_id)
+         SELECT $1,$2,$3,coalesce(max(position),-1)+1,$4
+         FROM product_images WHERE product_id=$1 RETURNING id,product_id,variant_id,position,url`,
+        [productId, variantId, uploaded.url, uploaded.publicId],
+      );
+      await record(db, req.user.id, "catalog.image.upload", saved.id);
+      return saved;
+    });
+    send(res, image, 201);
+  } catch (error) {
+    if (uploaded) {
+      try {
+        await deleteImage(uploaded.publicId);
+      } catch (cleanupError) {
+        console.error("Cloudinary upload cleanup failed:", cleanupError.status ?? cleanupError.name);
+      }
+    }
+    throw error;
+  }
+});
+
+catalog.delete("/products/:id/images/:imageId", ...write, async (req, res) => {
+  const productId = read(id, req.params.id);
+  const imageId = read(id, req.params.imageId);
+  const result = await transaction(async (db) => {
+    const image = found((await db.query(
+      "SELECT id,cloudinary_public_id FROM product_images WHERE id=$1 AND product_id=$2 FOR UPDATE",
+      [imageId, productId],
+    )).rows[0]);
+    if (image.cloudinary_public_id) await deleteImage(image.cloudinary_public_id);
+    await db.query("DELETE FROM product_images WHERE id=$1", [imageId]);
+    await record(db, req.user.id, "catalog.image.delete", imageId);
+    return { id: imageId, deleted: true };
+  });
+  send(res, result);
 });
 
 catalog.post("/products/:id/variants", ...write, async (req, res) => {

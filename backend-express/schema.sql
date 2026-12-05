@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS product_variants (
 CREATE TABLE IF NOT EXISTS product_images (
   id serial PRIMARY KEY, product_id integer NOT NULL REFERENCES products ON DELETE CASCADE,
   variant_id integer REFERENCES product_variants ON DELETE CASCADE, url varchar(500) NOT NULL,
-  position integer NOT NULL DEFAULT 0
+  position integer NOT NULL DEFAULT 0, cloudinary_public_id varchar(255)
 );
 CREATE TABLE IF NOT EXISTS price_lists (
   id serial PRIMARY KEY, code varchar(40) NOT NULL UNIQUE, name varchar(120) NOT NULL,
@@ -103,3 +103,4 @@ BEGIN
 END $$;
 
 ALTER TABLE product_variants ALTER COLUMN barcode TYPE varchar(64);
+ALTER TABLE product_images ADD COLUMN IF NOT EXISTS cloudinary_public_id varchar(255);

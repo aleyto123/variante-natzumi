@@ -16,7 +16,7 @@ flowchart LR
     G["GitHub · variante-natzumi / main"]
     N["Navegador · clientes y trabajadores"]
     D["DeepSeek · consultas opcionales"]
-    C["Cloudinary · imágenes · integración pendiente"]
+    C["Cloudinary · imágenes de productos"]
     subgraph V["Vercel"]
         W["Frontend Next.js"]
         RW["Rewrite /api/*"]
@@ -33,7 +33,7 @@ flowchart LR
     W --> RW
     RW -->|"/api/v1 · HTTPS"| A
     A -->|"DATABASE_URL · TCP Proxy público"| P
-    A -. "Almacenamiento de imágenes previsto" .-> C
+    A -->|"HTTPS · API Secret solo en Express"| C
     A -. "HTTPS · DEEPSEEK_API_KEY" .-> D
 ```
 
@@ -41,7 +41,7 @@ flowchart LR
 - Express verifica los JWT y los permisos, y se conecta a PostgreSQL en Railway mediante su `DATABASE_PUBLIC_URL`, guardada en Render como `DATABASE_URL`.
 - Railway publica la base mediante TCP Proxy para que Render pueda conectarse; la URL y credenciales no se exponen al frontend.
 - El usuario inicial `dueno` se configura con `OWNER_PASSWORD`; el dueño crea vendedores y operadores desde Usuarios.
-- Cloudinary es el destino previsto para imágenes subidas, pero la integración de carga aún no está implementada.
+- Express carga las imágenes nuevas a Cloudinary y guarda en PostgreSQL su URL segura y su identificador de eliminación. Las credenciales de Cloudinary permanecen en el servidor.
 - Las variables necesarias y el procedimiento completo están en [la guía de despliegue Vercel + Render + Railway](despliegue-vercel-render.md).
 
 ## Modelo entidad-relación

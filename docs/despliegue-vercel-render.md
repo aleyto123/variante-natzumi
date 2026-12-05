@@ -7,7 +7,7 @@
 - **Railway:** PostgreSQL persistente. Render se conecta por la URL pública TCP de Railway.
 - El navegador llama a `/api/v1` en el mismo dominio de Vercel. Las rewrites de Next.js reenvían esas peticiones a la API pública de Render; las llamadas de renderizado del servidor usan esa misma API.
 - Render recibe la URL de PostgreSQL en la variable secreta `DATABASE_URL`; Vercel nunca se conecta directamente a la base.
-- Las imágenes cargadas no deben guardarse en el disco de Render. La integración con almacenamiento externo (por ejemplo Cloudinary) todavía está pendiente en la API.
+- Las imágenes nuevas se cargan a Cloudinary; Render solo conserva las imágenes estáticas incluidas en el despliegue. Configura las credenciales de Cloudinary únicamente como variables privadas de la API en Render.
 
 ## Preparar PostgreSQL en Railway
 
@@ -20,8 +20,9 @@
 1. Sube el código a GitHub y crea un **Blueprint** en Render usando el `render.yaml` de la raíz. Este Blueprint crea solo la API Express, no crea PostgreSQL.
 2. En las variables del servicio Render, establece `DATABASE_URL` con el `DATABASE_PUBLIC_URL` de Railway.
 3. Proporciona `OWNER_PASSWORD`: al menos 12 caracteres y no más de 72 bytes. Guárdala de forma segura; se usa para crear el usuario inicial `dueno` si la base está vacía.
-4. Render genera `JWT_SECRET`. Mantén estas variables solo en Render.
-5. Cuando la API esté desplegada, confirma que `https://<servicio-api>.onrender.com/api/v1/health` responda correctamente.
+4. Configura `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` y `CLOUDINARY_API_SECRET` con los datos del Dashboard de Cloudinary. No uses estas variables en Vercel ni en variables `NEXT_PUBLIC_*`.
+5. Render genera `JWT_SECRET`. Mantén las variables secretas solo en Render.
+6. Cuando la API esté desplegada, confirma que `https://<servicio-api>.onrender.com/api/v1/health` responda correctamente.
 
 El dueño podrá crear las cuentas de vendedor y operador desde la sección **Usuarios** de la aplicación; no hace falta definir contraseñas de demostración en Render.
 
@@ -38,7 +39,7 @@ El dueño podrá crear las cuentas de vendedor y operador desde la sección **Us
 3. Haz un nuevo deploy después de añadir o cambiar las variables. `BACKEND_URL` también determina el destino de las rewrites de Next.js durante la compilación.
 4. Prueba el catálogo, el inicio de sesión y las rutas protegidas desde el dominio de Vercel.
 
-No uses la URL interna de Render en Vercel: solo está disponible dentro de la red de Render. Mantén `DATABASE_URL`, `JWT_SECRET` y `OWNER_PASSWORD` exclusivamente en Render; no las pongas en variables `NEXT_PUBLIC_*`.
+No uses la URL interna de Render en Vercel: solo está disponible dentro de la red de Render. Mantén `DATABASE_URL`, `JWT_SECRET`, `OWNER_PASSWORD` y las credenciales de Cloudinary exclusivamente en Render; no las pongas en variables `NEXT_PUBLIC_*`.
 
 ## Base de datos existente
 
