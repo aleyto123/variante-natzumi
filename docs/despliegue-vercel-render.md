@@ -44,4 +44,4 @@ No uses la URL interna de Render en Vercel: solo está disponible dentro de la r
 
 No subas el `.dump`, `.backup` ni credenciales de PostgreSQL al repositorio. Antes de restaurar el respaldo original, inspecciona su contenido y verifica que sus tablas sean compatibles con `backend-express/schema.sql`. Si proviene del proyecto original, puede requerir una migración o importación de datos; no lo restaures a ciegas sobre la base de producción.
 
-La API crea el esquema y datos iniciales al iniciar si la base está vacía. Por eso, si se conservarán datos del respaldo, inspecciónalo y prepara la migración/importación antes de iniciar la API contra esa base. Haz una copia de seguridad antes de cualquier cambio.
+La API crea el esquema y datos iniciales al iniciar si la base está vacía. Al iniciar sobre la base original, conserva sus tablas históricas, agrega `users.avatar_id` y convierte el código de barras generado en un campo que Express pueda actualizar. Antes de conectar Railway, debe probarse la restauración del dump y el arranque de Express en una instancia local temporal. Haz una copia de seguridad antes de cualquier cambio.

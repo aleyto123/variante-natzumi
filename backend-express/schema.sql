@@ -88,3 +88,18 @@ CREATE TABLE IF NOT EXISTS shop_order_items (
   quantity integer NOT NULL CHECK (quantity > 0),
   unit_price numeric(12,2) NOT NULL CHECK (unit_price >= 0)
 );
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_id integer;
+
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public' AND table_name = 'product_variants'
+      AND column_name = 'barcode' AND is_generated = 'ALWAYS'
+  ) THEN
+    ALTER TABLE public.product_variants ALTER COLUMN barcode DROP EXPRESSION;
+  END IF;
+END $$;
+
+ALTER TABLE product_variants ALTER COLUMN barcode TYPE varchar(64);
